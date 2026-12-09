@@ -1,25 +1,21 @@
 name: pythongis
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
-  - python=3.11
-  - geopandas
-  - shapely
-  - pyproj
+  - python=3.12
+  - geopandas>=1.0,<2
+  - shapely>=2,<3
   - pyogrio
-  - fiona
-  - rasterio
-  - numpy
-  - pandas
+  - pyproj
+  - rasterio>=1.4,<2
+  - numpy>=1.26,<3
+  - pandas>=2,<3
   - matplotlib
   - folium
   - mapclassify
-  - contextily
+  - geodatasets
   - requests
   - jupyterlab
-  - notebook
   - ipykernel
-  - geodatasets
-  - pip
-  - pip:
-      - leafmap
+  - pytest
