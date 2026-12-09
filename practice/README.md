@@ -1,0 +1,67 @@
+# Python для ГИС-аналитика — практикум
+
+Синтетический учебный набор: не описывает реальный город и не содержит фактических данных OSM или спутниковых снимков.
+
+## Установка
+
+Установите Miniforge, затем в корне распакованного архива:
+
+```bash
+conda env create -f environment.yml
+conda activate pythongis
+```
+
+## Полный прогон
+
+```bash
+python scripts/make_demo.py
+python scripts/normalize_shp.py
+python scripts/density.py
+python scripts/ndvi.py
+python scripts/final_map.py
+python -m pytest
+```
+
+Результаты: `output/`.
+
+- `make_demo.py` создаёт 3 района, 6 точек, 3 shapefile-семьи и 3 растровых канала.
+- `normalize_shp.py` копирует 3 слоя в `data/processed/`, не перезаписывая исходники.
+- `density.py` даёт 4 совпавших и 2 несовпавших точки, плотность A/B/C ≈ 2/2/0.
+- `ndvi.py` даёт NDVI 0.5/0.2/0.0 и 29 500 валидных пикселей из 30 000.
+- `final_map.py` собирает `output/demo_map.html`: хороплет плотности, кластер точек и слой NDVI.
+
+HTML открывается без Python, но требует сети для стандартных ресурсов Folium. Генератор и нормализация не перезаписывают исходники или существующие копии. Для нового чистого прогона распакуйте архив в другой каталог.
+
+## Тесты по неделям
+
+```bash
+python -m pytest tests/test_week1.py   # нормализация shapefile
+python -m pytest tests/test_week2.py   # sjoin, плотность, потери
+python -m pytest tests/test_week3.py   # NDVI, NoData, сетка
+python -m pytest tests/test_week4.py   # Overpass, карта, слой NDVI
+```
+
+Тесты создают собственный синтетический набор во временном каталоге и не зависят от папки `data/`. Это позволяет проверять решения на чистом окружении.
+
+## Структура
+
+```text
+practice/
+├── environment.yml
+├── pytest.ini
+├── README.md
+├── scripts/
+│   ├── make_demo.py
+│   ├── normalize_shp.py
+│   ├── density.py
+│   ├── ndvi.py
+│   └── final_map.py
+└── tests/
+    ├── conftest.py
+    ├── test_week1.py
+    ├── test_week2.py
+    ├── test_week3.py
+    └── test_week4.py
+```
+
+Примеры в курсе, требующие собственных данных, являются дополнительными. Для живых запросов соблюдайте правила API и атрибуцию OSM. Установка conda-окружения не проверена на всех ОС; эталоны проверены в локальном Python 3.13 с GeoPandas 1.1.2, Rasterio 1.5.0, Shapely 2.1.2, NumPy 2.3.5, Folium 0.20.0.

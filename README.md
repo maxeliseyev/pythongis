@@ -13,9 +13,9 @@
 | 01 | Python и файлы | `pathlib`, функции, безопасная работа с файлами | Нормализованные копии shapefile |
 | 02 | Векторный анализ | pandas, GeoPandas, Shapely, CRS, spatial join | GeoPackage, карта плотности, отчёт о потерях |
 | 03 | Растры и NDVI | NumPy, Rasterio, NoData, маска SCL | Геопривязанный GeoTIFF и PNG |
-| 04 | API и веб-карты | HTTP, JSON, Overpass, Folium | Интерактивная HTML-карта и итоговый notebook |
+| 04 | API и веб-карты | HTTP, JSON, Overpass, Folium | Интерактивная HTML-карта и репозиторий проекта |
 
-На сайте также есть справочник соответствий «QGIS → Python», интерактивные лабораторные, тесты для самопроверки, шаблон notebook и раздел контроля качества с эталонными значениями. Прогресс по неделям сохраняется в браузере (`localStorage`, ключ `pythongis-progress-v1`).
+На сайте также есть справочник соответствий «QGIS → Python», интерактивные лабораторные, тесты для самопроверки, шаблон notebook и раздел контроля качества с эталонными значениями. В каждой неделе есть разминка по прошлым темам, два debug-задания, квиз «предскажи вывод» и три уровня сложности: минимум, норма и stretch. Прогресс по неделям сохраняется в браузере (`localStorage`, ключ `pythongis-progress-v1`).
 
 ## Быстрый старт
 
@@ -47,13 +47,19 @@ python3 -m http.server 8000
 pythongis-practice.zip
 ├── README.md
 ├── environment.yml
-├── test_course.py
-└── scripts/
-    ├── make_demo.py        # генератор синтетических данных
-    ├── normalize_shp.py    # неделя 1: пакетная нормализация shapefile
-    ├── density.py          # неделя 2: sjoin, плотность, проверка потерь
-    ├── ndvi.py             # неделя 3: NDVI, маска SCL, GeoTIFF
-    └── final_map.py        # неделя 4: Overpass → Folium
+├── pytest.ini
+├── scripts/
+│   ├── make_demo.py        # генератор синтетических данных
+│   ├── normalize_shp.py    # неделя 1: пакетная нормализация shapefile
+│   ├── density.py          # неделя 2: sjoin, плотность, проверка потерь
+│   ├── ndvi.py             # неделя 3: NDVI, маска SCL, GeoTIFF
+│   └── final_map.py        # неделя 4: Overpass → Folium + слой NDVI
+└── tests/
+    ├── conftest.py
+    ├── test_week1.py
+    ├── test_week2.py
+    ├── test_week3.py
+    └── test_week4.py
 ```
 
 Данные синтетические: они не описывают реальный город и не содержат фактических данных OSM или спутниковых снимков.
@@ -74,6 +80,8 @@ python -m pytest -q
 
 `mamba` работает так же: `mamba env create -f environment.yml`.
 
+Тесты создают собственный синтетический набор во временном каталоге и не зависят от `data/`. Их можно запускать по неделям: `python -m pytest tests/test_week1.py`, `tests/test_week2.py` и так далее.
+
 ### Что должно получиться
 
 | Проверка | Ожидаемое значение |
@@ -83,7 +91,7 @@ python -m pytest -q
 | Плотность районов A / B / C | ≈ 2 / 2 / 0 объектов на км² |
 | NDVI по трём полосам | ≈ 0.5 / 0.2 / 0.0 |
 | Валидные пиксели после маски | 29 500 из 30 000 |
-| Карта | 3 района, 6 маркеров, легенда и переключатели слоёв |
+| Карта | 3 района, 6 маркеров, слой NDVI, легенда и переключатели слоёв |
 
 Результаты складываются в `output/`. Генератор не перезаписывает непустой `data/raw`, нормализация отказывается заменять существующие файлы. Для чистого повторного прогона распакуйте архив в новый каталог.
 
@@ -111,45 +119,30 @@ conda env create -f environment.yml
 pythongis/
 ├── index.html          # весь курс: разметка, стили и скрипты в одном файле
 ├── environment.yml     # окружение практикума (как в архиве)
+├── practice/           # исходники практикума: скрипты, тесты, README
+├── tools/
+│   └── embed_practice.py  # пересборка ZIP и встраивание в index.html
 ├── vercel.json         # настройка статического деплоя (cleanUrls)
+├── ROADMAP.md          # план развития курса
 └── README.md
 ```
 
-Отдельного каталога `scripts/` в репозитории нет: исходники практикума встроены в `index.html` как ZIP в `data:`-ссылке. Одна и та же base64-строка встречается дважды — в боковой панели и на главной странице.
+Исходники практикума лежат в `practice/`, а в `index.html` они встроены как ZIP в `data:`-ссылке. Одна и та же base64-строка встречается дважды — в боковой панели и на главной странице.
 
 ## Разработка и публикация
 
-Сайт статический: сборка не нужна, достаточно отредактировать `index.html`. Стили находятся в `<style>` в `<head>`, логика копирования кода, прогресса, тестов и интерактивных лабораторных — в `<script>` в конце файла. Внешних шрифтов, CDN и сборщиков нет.
+Сайт статический: сборка не нужна, достаточно отредактировать `index.html`. Стили находятся в `<style>` в `<head>`, логика копирования кода, прогресса, тестов и интерактивных лабораторных — в `<script>` в конце файла. Внешних шрифтов, CDN и сборщиков нет. План развития курса — в `ROADMAP.md`.
 
 ### Как обновить практикум
 
-1. Распакуйте текущий архив из сайта в каталог `practice/` и отредактируйте скрипты.
+1. Отредактируйте скрипты и тесты в `practice/`.
 2. Пересоберите ZIP и замените обе встроенные base64-ссылки:
 
-```python
-import base64, io, re, zipfile
-from pathlib import Path
-
-root = Path("practice")
-buf = io.BytesIO()
-with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-    for path in sorted(root.rglob("*")):
-        if path.is_file():
-            z.write(path, path.relative_to(root).as_posix())
-
-b64 = base64.b64encode(buf.getvalue()).decode()
-html = Path("index.html").read_text(encoding="utf-8")
-html, count = re.subn(
-    r"data:application/zip;base64,[A-Za-z0-9+/=]+",
-    "data:application/zip;base64," + b64,
-    html,
-)
-assert count == 2, count
-Path("index.html").write_text(html, encoding="utf-8")
-print("embedded", len(b64), "chars")
+```bash
+python tools/embed_practice.py
 ```
 
-3. Проверьте, что обе кнопки скачивания отдают рабочий архив, а `python -m pytest -q` в нём проходит.
+3. Проверьте, что обе кнопки скачивания отдают рабочий архив, а `python -m pytest` в нём проходит.
 
 ### Деплой
 
