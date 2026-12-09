@@ -1,0 +1,1333 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Интерактивный курс Python для ГИС-аналитиков"><title>PythonGIS</title><style>:root{--ink:#172a2a;--muted:#607373;--paper:#f7f9f7;--line:#dce5df;--accent:#17694f;--soft:#e6f1e9;--white:#fff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Arial,sans-serif}a{color:var(--accent);overflow-wrap:anywhere}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e39b39;outline-offset:3px}header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}.brand{display:flex;gap:12px;align-items:center;font-weight:750;letter-spacing:-.03em}.logo{width:35px;height:35px;background:var(--accent);color:white;display:grid;place-items:center;border-radius:10px;font:700 19px var(--mono)}.head-meta{color:var(--muted);font-size:13px}.shell{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1510px;margin:auto}.sidebar{position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto;border-right:1px solid var(--line);padding:25px 19px}.eyebrow{font:700 11px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}.nav{display:grid;gap:5px;margin:17px 0 25px}.nav a{text-decoration:none;display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:7px;color:var(--muted);font-size:14px;line-height:1.35}.nav a:hover,.nav a.active{background:var(--soft);color:var(--accent)}.num{font:12px var(--mono);min-width:24px}.nav .done .num:before{content:'✓';margin-right:4px}.progress{height:5px;background:#dce5df;border-radius:8px;overflow:hidden;margin:9px 0}.progress span{height:100%;display:block;background:var(--accent);transition:width .2s}.sidebar small{color:var(--muted)}main{min-width:0;padding:40px 6%;max-width:1060px;width:100%;margin:auto}.page[hidden]{display:none}.hero{padding:34px 32px;background:#173f35;border-radius:18px;color:#fff;position:relative;overflow:hidden;margin-bottom:32px}.hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(45deg,transparent 0 27px,#fff1 28px 29px,transparent 30px 56px);mask-image:linear-gradient(90deg,transparent 55%,#000)}.hero .eyebrow{color:#abd9b7}.hero h1{font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:-.055em;max-width:640px;margin:14px 0 20px}.hero p{color:#d2e8dc;max-width:580px}.hero a{position:relative;z-index:1}.pill{display:inline-block;background:#d8f0db;color:#15462d;padding:9px 17px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}.module-head{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px}.module-head h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.04em;line-height:1.15;margin:9px 0}.module-head p{color:var(--muted);margin:0}.content h3{margin-top:38px;line-height:1.25;font-size:23px;letter-spacing:-.025em}.content h4{margin-top:27px;font-size:18px}.content p,.content li{max-width:80ch}.content li{margin:5px 0}.content table{width:100%;border-collapse:collapse;font-size:14px;margin:22px 0;background:#fff}.content td,.content th{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}.content th{background:#e8f0eb}.table-scroll{overflow:auto}.content code:not(pre code){background:#e9efeb;padding:2px 4px;border-radius:4px;font-size:.88em;font-family:var(--mono);overflow-wrap:anywhere}.codewrap{position:relative;background:#172b2a;color:#e3f0e6;border-radius:10px;margin:18px 0}.codewrap pre{padding:20px;overflow:auto;margin:0;font:13px/1.65 var(--mono)}.copy{position:absolute;right:9px;top:9px;background:#294a44;color:#fff;border:1px solid #52736a;border-radius:5px;font-size:12px;padding:3px 9px}.lab{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}.lab h2{font-size:23px;letter-spacing:-.03em;margin:4px 0}.lab p{color:var(--muted);font-size:14px}.lab svg{display:block;width:100%;height:auto;background:#f0f5f0;border:1px solid var(--line);border-radius:9px}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:15px 0}.controls label{font-size:14px;color:var(--muted)}.controls button,.primary{background:var(--accent);color:white;border:0;border-radius:7px;padding:9px 14px;font-weight:650;font-size:14px}.controls select,.controls input[type=text]{background:white;border:1px solid #b8c8bd;border-radius:6px;padding:7px;max-width:100%}.controls input[type=range]{accent-color:var(--accent);width:140px}.result{padding:12px 14px;background:#edf5ee;border-radius:7px;color:#264d37;font:14px/1.6 var(--mono);white-space:pre-wrap}.files{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.file{border:1px solid var(--line);border-radius:7px;padding:9px;font:12px var(--mono);overflow-wrap:anywhere}.quiz{margin-top:35px;padding:22px;border:1px solid var(--line);border-radius:13px;background:#fff}.quiz h2{font-size:21px;margin:0 0 10px}.quiz label{display:block;padding:7px 0;font-size:14px}.quiz input{accent-color:var(--accent)}.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:25px 0;margin-top:30px;border-top:1px solid var(--line)}.foot a{font-size:14px}.secondary{background:white;border:1px solid var(--line);color:var(--accent);padding:9px 14px;border-radius:7px;text-decoration:none;font-weight:600;font-size:14px}.notice{font-size:13px;color:var(--muted)}.mobile{display:none}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}.cardlink{display:block;padding:18px;background:white;border:1px solid var(--line);border-radius:12px;text-decoration:none}.cardlink strong{display:block;color:var(--ink);font-size:18px;line-height:1.25}.cardlink small{color:var(--muted)}@media(max-width:780px){header{padding:0 14px;height:60px}.head-meta{display:none}.mobile{display:block;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:6px}.shell{display:block}.sidebar{display:none;position:fixed;top:60px;height:calc(100dvh - 60px);width:min(310px,90vw);background:white;z-index:4;box-shadow:10px 0 30px #0001}.sidebar.open{display:block}main{padding:23px 15px}.hero{padding:25px 20px}.lab{padding:15px}.cards{grid-template-columns:1fr}.content table{min-width:490px}.controls{gap:9px}.brand{font-size:14px}}@media print{header,.sidebar,.lab,.quiz,.foot,.copy{display:none!important}.shell{display:block}main{max-width:none;padding:0}.page[hidden]{display:block!important}.page{break-before:page}.page:first-child{break-before:auto}.hero{background:white;color:black}.hero p{color:black}.hero:after{display:none}}
+</style></head><body><header><div class="brand"><span class="logo">Py</span> PythonGIS <span class="head-meta">/ учебный курс</span></div><span class="head-meta">QGIS → Python · 4 недели</span><button class="mobile" id="menu" aria-controls="sidebar" aria-expanded="false">Меню</button></header><div class="shell"><aside class="sidebar" id="sidebar"><div class="eyebrow">Содержание курса</div><nav class="nav"><a href="#home"><span class="num">00</span>Обзор курса</a><a href="#setup"><span class="num">—</span>Окружение</a><a href="#qgis"><span class="num">—</span>QGIS ↔ Python</a><a href="#week1"><span class="num">01</span>Python и файлы</a><a href="#week2"><span class="num">02</span>Векторный анализ</a><a href="#week3"><span class="num">03</span>Растры и NDVI</a><a href="#week4"><span class="num">04</span>API и веб-карты</a><a href="#resources"><span class="num">—</span>Библиотека ссылок</a><a href="#notebook"><span class="num">—</span>Шаблон notebook</a><a href="#appendix"><span class="num">—</span>Контроль качества</a></nav><div class="eyebrow">Ваш прогресс</div><div class="progress"><span id="progress-bar"></span></div><small id="progress-text">0 из 4 недель</small><p class="notice">Прогресс сохраняется в этом браузере.</p><a class="secondary" href="data:application/zip;base64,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" download="pythongis-practice.zip">↓ Практикум</a></aside><main><section class="page" id="home" ><div class="hero"><div class="eyebrow">Практический интенсив · 4 недели</div><h1>Python для ГИС-аналитика</h1><p>От привычных операций QGIS до воспроизводимого пространственного анализа. Теория, реальные скрипты, интерактивные модели и самостоятельная практика.</p><a class="pill" href="#setup">Начать обучение →</a></div><div class="cards"><a class="cardlink" href="#week1"><span class="eyebrow">Неделя 01</span><strong>Python и файлы</strong><small>8–10 часов · автоматизация</small></a><a class="cardlink" href="#week2"><span class="eyebrow">Неделя 02</span><strong>Векторный анализ</strong><small>9–10 часов · GeoPandas</small></a><a class="cardlink" href="#week3"><span class="eyebrow">Неделя 03</span><strong>Растры и NDVI</strong><small>9–10 часов · Rasterio</small></a><a class="cardlink" href="#week4"><span class="eyebrow">Неделя 04</span><strong>API и веб-карты</strong><small>10 часов · итоговый проект</small></a></div><p><a class="secondary" href="data:application/zip;base64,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" download="pythongis-practice.zip">↓ Скачать автономный практикум</a></p><article class="content"><p><strong>Для кого:</strong> ГИС-аналитики, картографы и специалисты, знакомые с QGIS или ArcGIS, но не имеющие систематического опыта программирования. Участник уже умеет открывать слои, читать атрибуты, выполнять выборки и ориентируется в понятии CRS. Знание Python не требуется.</p>
+<p><strong>Формат:</strong> четыре недели, 16 занятий или самостоятельных учебных сессий; 36–40 часов практической работы (по 60 минут). На каждую неделю предусмотрено 8–10 часов. Подготовка окружения и дополнительный реальный проект могут потребовать ещё 2–4 часа.</p>
+<p><strong>Главная идея:</strong> не изучать Python в отрыве от профессии, а переводить знакомые операции QGIS в воспроизводимые скрипты. Каждый модуль завершается артефактом, который можно открыть в ГИС или браузере, и проверяемым отчётом о качестве.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Неделя</th>
+<th>Ключевые навыки</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 · Автоматизация</td>
+<td>Python, pathlib, функции, безопасная работа с файлами</td>
+<td>Нормализованные копии shapefile</td>
+</tr>
+<tr>
+<td>02 · Векторы</td>
+<td>pandas, GeoPandas, Shapely, CRS, пространственный join</td>
+<td>GeoPackage, карта плотности, отчёт о потерях</td>
+</tr>
+<tr>
+<td>03 · Растры</td>
+<td>NumPy, Rasterio, NoData, SCL, NDVI</td>
+<td>Геопривязанный GeoTIFF и PNG</td>
+</tr>
+<tr>
+<td>04 · Публикация</td>
+<td>HTTP, JSON, Overpass, Folium, повторяемый анализ</td>
+<td>Интерактивная HTML-карта и итоговый notebook</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Как работать с пособием</h3>
+<ol>
+<li>Прочитайте цель занятия и воспроизведите короткий пример.</li>
+<li>Выполните упражнение на предоставленных синтетических данных, затем — на собственном слое.</li>
+<li>Сопоставьте результат с QGIS, проверьте контрольные числа и объясните ограничения.</li>
+<li>Сдайте код, артефакты и краткое описание метода. В Jupyter перед сдачей: Restart Kernel and Run All Cells.</li>
+</ol>
+<p><strong>Минимальный комплект:</strong> Веб-курс + архив практикума <code>pythongis-practice.zip</code>. Архив содержит <code>environment.yml</code>, генератор данных и пять скриптов (включая генератор), а также тесты. Начинайте из корня распакованного архива; синтетическая территория условна, не отражает реальное состояние местности. Примеры с дополнительными файлами, не входящими в демо, явно отмечены как самостоятельные.</p>
+<h3>Сквозной кейс</h3>
+<p>Исследуем распределение объектов городской инфраструктуры: очищаем исходные слои → соединяем точки с районами → считаем плотность → рассчитываем NDVI как отдельный показатель → публикуем карту. В реальном проекте NDVI можно добавить в финал как дополнительный слой; обязательный итог курса — векторная агрегация и HTML-карта.</p>
+<p><strong>Что оценивается:</strong> корректность вычислений, воспроизводимость, сохранность данных, интерпретация результатов. Красивой карты недостаточно, если неизвестно, сколько объектов потерялось при обработке.</p>
+<p>Материалы исходной программы опираются на Geo-Python и AutoGIS (University of Helsinki), указанные в оригинале как CC BY 4.0. Ссылки на первоисточники сохранены; для конкретного заимствуемого notebook или набора данных проверяйте его собственную лицензию. Новые упражнения, синтетические данные и эталонные скрипты — дополнения к исходной программе.</p>
+</article><div class="foot"><span></span><a class="secondary" href="#setup">Окружение →</a></div></section><section class="page" id="setup" hidden><div class="module-head"><div class="eyebrow">PythonGIS · —</div><h1>Окружение</h1><p>Подготовка к практике</p></div><article class="content"><p>GeoPandas (через Pyogrio) и Rasterio используют нативные геобиблиотеки GDAL, PROJ и GEOS. Для этого курса рекомендуем единое окружение conda-forge: оно снижает вероятность конфликтов бинарных зависимостей. Современные pip wheels тоже могут работать; не смешивайте способы установки без необходимости. Mambaforge снят с поддержки, выбирайте Miniforge.</p>
+<h3>1.1. Установка Miniforge</h3>
+<ul>
+<li>Miniforge: <a href="https://github.com/conda-forge/miniforge">https://github.com/conda-forge/miniforge</a></li>
+<li>Краткая инструкция AutoGIS: <a href="https://autogis-site.readthedocs.io/en/latest/course-info/installing-python.html">https://autogis-site.readthedocs.io/en/latest/course-info/installing-python.html</a></li>
+<li>Готовое окружение AutoGIS: <a href="https://autogis-site.readthedocs.io/en/latest/course-info/create-python-gis-environment.html">https://autogis-site.readthedocs.io/en/latest/course-info/create-python-gis-environment.html</a></li>
+</ul>
+<h3>1.2. Создание окружения</h3>
+<p>Файл <code>environment.yml</code> из комплекта курса (Python 3.12, диапазоны версий библиотек; не lockfile):</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-yaml">name: pythongis
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - geopandas&gt;=1.0,&lt;2
+  - shapely&gt;=2,&lt;3
+  - pyogrio
+  - pyproj
+  - rasterio&gt;=1.4,&lt;2
+  - numpy&gt;=1.26,&lt;3
+  - pandas&gt;=2,&lt;3
+  - matplotlib
+  - folium
+  - mapclassify
+  - geodatasets
+  - requests
+  - jupyterlab
+  - ipykernel
+  - pytest
+</code></pre></div>
+<p>В терминале из корня проекта:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-bash">mamba env create -f environment.yml
+mamba activate pythongis
+python -c "import geopandas, rasterio, folium; print('ok')"
+</code></pre></div>
+<p>Если mamba нет:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-bash">conda env create -f environment.yml
+conda activate pythongis
+</code></pre></div>
+<p>После активации подготовьте автономные данные (только для пустой папки <code>data/raw</code>), зарегистрируйте ядро и запустите Jupyter из корня проекта:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-bash">python scripts/make_demo.py
+python -m ipykernel install --user --name pythongis
+jupyter lab
+</code></pre></div>
+<p>В notebook выберите ядро <code>pythongis</code>. Проверьте <code>import sys; print(sys.executable)</code> и <code>Path.cwd()</code>. Если notebook открыт внутри <code>notebooks/</code>, текущий каталог может отличаться: выполняйте скрипты из корня или явно задайте корень проекта. Создайте <code>notebooks/</code>, если её ещё нет.</p>
+<p><strong>Самопроверка:</strong> появятся 3 района, 6 точек, 3 растровых канала и три комплекта shapefile. Перечень файлов и ожидаемые результаты — в приложении.</p>
+<h3>1.3. Структура папки студента</h3>
+<p>Предложите всем завести одинаковое дерево — меньше путаницы с путями:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-text">pythongis-course/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── notebooks/
+├── scripts/
+└── output/
+</code></pre></div>
+<p>Правило курса: <strong>исходники в <code>data/raw</code> не перезаписываем</strong>. Скрипт пишет только в <code>data/processed</code> и <code>output</code>.</p>
+<h3>1.4. Почему не pip по одному пакету</h3>
+<p>GDAL, PROJ и GEOS должны быть совместимы с Python-пакетами. conda-forge помогает разрешить эти зависимости согласованно. Если окружение всё же сломалось — не «долечивать» pip-ом, а удалить и создать заново:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-bash">conda deactivate
+mamba env remove -n pythongis
+mamba env create -f environment.yml
+</code></pre></div>
+</article><div class="foot"><a class="secondary" href="#home">← Обзор курса</a><a class="secondary" href="#qgis">QGIS ↔ Python →</a></div></section><section class="page" id="qgis" hidden><div class="module-head"><div class="eyebrow">PythonGIS · —</div><h1>QGIS ↔ Python</h1><p>Справочник операций</p></div><article class="content"><p>Держите эту таблицу на слайде всю первую половину курса. Это главный антистресс для ГИС-специалиста.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Действие в QGIS</th>
+<th>Код</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Слой → Добавить векторный слой</td>
+<td><code>gpd.read_file(path)</code></td>
+</tr>
+<tr>
+<td>Сохранить слой как…</td>
+<td><code>gdf.to_file(path)</code> / <code>gdf.to_file(path, driver="GPKG")</code></td>
+</tr>
+<tr>
+<td>Свойства слоя → Источник → CRS</td>
+<td><code>gdf.crs</code></td>
+</tr>
+<tr>
+<td>Экспорт с другим CRS</td>
+<td><code>gdf.to_crs(epsg)</code></td>
+</tr>
+<tr>
+<td>Выборка по атрибуту</td>
+<td><code>gdf[gdf["type"] == "pharmacy"]</code></td>
+</tr>
+<tr>
+<td>Калькулятор поля</td>
+<td><code>gdf["density"] = gdf["n"] / (gdf.area / 1e6)</code> (метрический CRS)</td>
+</tr>
+<tr>
+<td>Соединение по расположению</td>
+<td><code>gpd.sjoin(points, polygons, predicate="within")</code></td>
+</tr>
+<tr>
+<td>Вектор → Инструменты геообработки → Обрезка / пересечение</td>
+<td><code>gpd.overlay(a, b, how="intersection")</code></td>
+</tr>
+<tr>
+<td>Переименовать / пакетная обработка файлов</td>
+<td>цикл <code>pathlib.Path.iterdir()</code> + <code>shutil.copy2</code></td>
+</tr>
+<tr>
+<td>Растр → Калькулятор растров (NDVI)</td>
+<td><code>(nir - red) / (nir + red)</code> в NumPy</td>
+</tr>
+<tr>
+<td>Добавить растр</td>
+<td><code>rasterio.open(path)</code></td>
+</tr>
+<tr>
+<td>Быстрая веб-карта</td>
+<td>Folium / <code>explore()</code> у GeoPandas</td>
+</tr>
+</tbody>
+</table></div>
+</article><div class="foot"><a class="secondary" href="#setup">← Окружение</a><a class="secondary" href="#week1">Python и файлы →</a></div></section><section class="page" id="week1" hidden><div class="module-head"><div class="eyebrow">PythonGIS · 01</div><h1>Python и файлы</h1><p>8–10 часов · автоматизация</p></div><div class="lab" id="file-lab"><div class="eyebrow">Лабораторная 01 · имена файлов</div><h2>Один слой — несколько файлов</h2><p>Введите имя слоя без расширения. Схема показывает, как изменятся имена всего комплекта при нормализации. На диске ничего не изменяется.</p><div class="controls"><label for="file-name">Имя слоя</label><input id="file-name" type="text" value="Districts-North"></div><div class="result" id="file-result" aria-live="polite"></div></div><article class="content"><p><strong>Цель недели.</strong> Студент без страха перед синтаксисом пишет первый работающий ГИС-скрипт.</p>
+<p><strong>Результат.</strong> Скрипт, который приводит хаотично названные shapefile к единому формату и складывает копии в новую папку.</p>
+<p><strong>Тайминг (рекомендация преподавателю).</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>День</th>
+<th>Фокус</th>
+<th>Часы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Переменные, типы, строки, f-строки, pathlib</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Списки, словари, <code>for</code>, <code>if</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Практика: обход папки shapefile</td>
+<td>2–3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Доводка скрипта, markdown-комментарии, сдача</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.1. Аналогии «ГИС → Python»</h3>
+<p>Не учите Python как студентам-программистам. Говорите на языке слоя:</p>
+<ul>
+<li><code>list</code> — набор объектов слоя (или набор файлов в каталоге);</li>
+<li><code>dict</code> — атрибутивная таблица одной записи: <code>{"name": "Центр", "pop": 12000}</code>;</li>
+<li><code>for item in items</code> — пакетная обработка каждого объекта / файла;</li>
+<li><code>if</code> — выборка по атрибуту или по имени файла;</li>
+<li><code>str.replace()</code> / <code>str.lower()</code> — нормализация названий слоёв;</li>
+<li>функция — повторно используемый инструмент геообработки.</li>
+</ul>
+<h3>3.2. Что читать, если синтаксис ещё сырой</h3>
+<p>Geo-Python (University of Helsinki), открытый доступ:</p>
+<ul>
+<li>Главная: <a href="https://geo-python-site.readthedocs.io/">https://geo-python-site.readthedocs.io/</a></li>
+<li>Неделя 1 — базовые понятия: <a href="https://geo-python-site.readthedocs.io/en/latest/">https://geo-python-site.readthedocs.io/en/latest/</a></li>
+<li>Неделя 3 — циклы и условия (самое нужное на этой неделе)</li>
+<li>Репозиторий: <a href="https://github.com/geo-python/site">https://github.com/geo-python/site</a></li>
+</ul>
+<p>Дополнительно:</p>
+<ul>
+<li>Официальный tutorial Python: <a href="https://docs.python.org/3/tutorial/">https://docs.python.org/3/tutorial/</a></li>
+<li><code>pathlib</code> в документации: <a href="https://docs.python.org/3/library/pathlib.html">https://docs.python.org/3/library/pathlib.html</a></li>
+</ul>
+<h3>3.3. Минимум синтаксиса, который реально нужен</h3>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python"># переменные и типы — как поля в таблице
+city = "Москва"
+year = 2024
+lon, lat = 37.62, 55.75
+active = True
+
+# список файлов / объектов
+names = ["roads_2020.shp", "ROADS_2021.SHP", "roads-final.shp"]
+
+# словарь — одна запись атрибутов
+feature = {"name": "Аптека №1", "lon": 37.62, "lat": 55.75}
+
+# f-строка — собрать новое имя файла
+new_name = f"roads_{year}.shp"
+
+# срез и методы строк
+print("ROADS_2021.SHP".lower())          # roads_2021.shp
+print("roads-final.shp".replace("-", "_"))
+
+# цикл + условие
+for name in names:
+    if name.lower().endswith(".shp"):
+        print(name)
+</code></pre></div>
+<h3>3.4. Пути: <code>pathlib</code>, не склейка строк</h3>
+<p>В ГИС-автоматизации 80% боли — это пути. Сразу запретите <code>folder + "\\" + name</code>.</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">from pathlib import Path
+
+project = Path.cwd()
+raw_dir = project / "data" / "raw"
+out_dir = project / "data" / "processed"
+out_dir.mkdir(parents=True, exist_ok=True)
+
+# все shapefile в папке (только .shp, без .shx/.dbf)
+shp_files = sorted(p for p in raw_dir.iterdir()
+                   if p.is_file() and p.suffix.lower() == ".shp")
+print(f"Найдено файлов: {len(shp_files)}")
+
+for shp in shp_files:
+    print(shp.name, "→", shp.stem, "расширение:", shp.suffix)
+</code></pre></div>
+<p>QGIS: «Каталог с исходниками» и «Папка для результата» в пакетном режиме Processing.</p>
+<h3>3.5. Практика недели: пакетная нормализация shapefile</h3>
+<p><strong>Постановка.</strong> В <code>data/raw</code> лежат наборы шейпов с разным регистром и разделителями. Скопируйте полные комплекты в <code>data/processed</code>, сохранив исходники. Обязательные части: <code>.shp</code>, <code>.shx</code>, <code>.dbf</code>; <code>.prj</code> нужен для CRS, <code>.cpg</code> может содержать кодировку. Существующие результаты не перезаписываем. Список дополнительных расширений в примере не исчерпывающий; для неизвестных sidecar-файлов уточняйте формат.</p>
+<p><strong>Сначала план, затем запись.</strong> Нормализация может превратить <code>roads-north</code> и <code>roads north</code> в одно имя. Проверяем весь план до копирования, включая регистр расширения и коллизии. При ошибке ввода-вывода во время копирования возможен частичный результат; для производственной автоматизации применяйте временный каталог и журнал операций.</p>
+<p>Эталонный скрипт <code>scripts/normalize_shp.py</code>:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">from pathlib import Path
+import re
+import shutil
+
+
+def slugify(stem: str) -&gt; str:
+    name = re.sub(r'[\s_-]+', '_', stem.strip().lower())
+    if not name or not name.strip('_'):
+        raise ValueError(f'Empty normalized name: {stem!r}')
+    return name
+
+
+def batch_normalize_shapefiles(src: Path, dst: Path) -&gt; None:
+    if src.resolve() == dst.resolve():
+        raise ValueError('Source and destination must differ')
+    dst.mkdir(parents=True, exist_ok=True)
+    files = sorted(p for p in src.iterdir() if p.is_file())
+    shapefiles = [p for p in files if p.suffix.lower() == '.shp']
+    plan, seen = [], set()
+    suffixes = {'.shp', '.shx', '.dbf', '.prj', '.cpg', '.shp.xml',
+                '.sbn', '.sbx', '.qix', '.ain', '.aih', '.atx'}
+    existing = {p.name.casefold() for p in dst.iterdir()}
+    for shp in shapefiles:
+        prefix = shp.stem.casefold() + '.'
+        family = [p for p in files if p.name.casefold().startswith(prefix)
+                  and p.name[len(shp.stem):].lower() in suffixes]
+        extensions = {p.name[len(shp.stem):].lower() for p in family}
+        if not {'.shp', '.shx', '.dbf'} &lt;= extensions:
+            raise ValueError(f'Incomplete shapefile: {shp.name}')
+        if '.prj' not in extensions:
+            print(f'WARNING: missing CRS file: {shp.name}')
+        for p in family:
+            suffix = p.name[len(shp.stem):].lower()
+            target = dst / (slugify(shp.stem) + suffix)
+            key = target.name.casefold()
+            if key in seen or key in existing:
+                raise FileExistsError(target)
+            seen.add(key)
+            plan.append((p, target))
+    # Validate the full plan before writing any file.
+    for source, target in plan:
+        shutil.copy2(source, target)
+    print(f'Layers: {len(shapefiles)}; files copied: {len(plan)}')
+
+
+if __name__ == '__main__':
+    batch_normalize_shapefiles(Path('data/raw'), Path('data/processed'))
+</code></pre></div>
+<p>Запуск: <code>python scripts/normalize_shp.py</code>. На демо ожидаются 3 слоя и 15 скопированных файлов (число sidecar-файлов зависит от драйвера). Второй запуск должен сообщить о существующем файле, а не молча его заменить. Для повторного запуска используйте пустой каталог назначения.</p>
+<p><strong>Упражнения:</strong> (1) добавьте <code>roads.SHP</code> и его сопутствующие файлы; (2) создайте две семьи с совпадающими после нормализации именами; (3) удалите <code>.dbf</code> у копии и убедитесь, что скрипт не начинает копирование. Эксперименты выполняйте на отдельном тестовом каталоге, не изменяя <code>data/raw</code>.</p>
+<p>Для преподавателя: можно использовать собственные копии shapefile, открытые наборы <a href="https://www.naturalearthdata.com/">Natural Earth</a> или <a href="https://github.com/Automating-GIS-processes/notebooks">AutoGIS</a>. Для новых векторных проектов обычно предпочтительнее GeoPackage, поскольку он хранит геометрию, атрибуты и CRS в одном файле.</p>
+<h3>3.6. Критерии приёмки недели 1</h3>
+<p>Студент сдаёт <code>notebooks/week1_batch_shapefile.ipynb</code> или <code>scripts/normalize_shp.py</code> плюс короткий notebook с запуском.</p>
+<p>Чеклист:</p>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Скрипт запускается из корня проекта без ручной смены диска в проводнике.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Обрабатывается <strong>семья</strong> shapefile, не один <code>.shp</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Имена приведены к одному правилу, описанному в markdown.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Исходники в <code>data/raw</code> не изменены.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Над каждым блоком кода — одна фраза «что происходит».</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Есть печать: сколько файлов найдено / сколько скопировано.</li>
+</ul>
+<h3>3.7. Типичные ошибки недели 1</h3>
+<ul>
+<li>Забыли <code>.shx/.dbf/.prj</code> — слой «открывается криво».</li>
+<li>Смешали <code>Path</code> и строку: <code>out_dir + filename</code>.</li>
+<li>Перезаписали исходник ( destinaton = source ).</li>
+<li>Цикл по <code>os.listdir</code> без фильтра <code>.shp</code> — попали служебные файлы.</li>
+<li>Windows-пути со слешами, скопированные из проводника в кавычках с невидимым символом.</li>
+</ul>
+</article><div class="quiz" data-answer="0" data-explain="Shapefile состоит из нескольких взаимосвязанных файлов."><div class="eyebrow">Самопроверка</div><h2>Почему нельзя копировать только .shp?</h2><label><input type="radio" name="q0" value="0"> Потеряются части набора, например атрибуты и CRS</label><label><input type="radio" name="q0" value="1"> Файл всегда содержит растры</label><label><input type="radio" name="q0" value="2"> Потому что .shp не открывается в Python</label><div class="controls"><button>Проверить ответ</button></div><div class="result" aria-live="polite">Выберите ответ.</div></div><div class="foot"><a class="secondary" href="#qgis">← QGIS ↔ Python</a><button class="primary" data-complete="week1">Отметить неделю завершённой</button><a class="secondary" href="#week2">Векторный анализ →</a></div></section><section class="page" id="week2" hidden><div class="module-head"><div class="eyebrow">PythonGIS · 02</div><h1>Векторный анализ</h1><p>9–10 часов · GeoPandas</p></div><div class="lab"><div class="eyebrow">Лабораторная 02 · spatial join</div><h2>Что происходит с точкой на границе?</h2><p>Перетаскивайте точки мышью или стрелками с клавиатуры. Сравните within и intersects. Условная плоская схема, не географическая карта.</p><div class="controls"><label for="predicate">Предикат</label><select id="predicate"><option value="within">within — строго внутри</option><option value="intersects">intersects — включая границу</option></select><button id="join-reset">Сбросить точки</button></div><svg id="join-map" viewBox="0 0 420 330" style="touch-action:none" aria-label="Три района и шесть перемещаемых точек"></svg><p>Зелёный — совпадение; красный — вне; охра — неоднозначное совпадение.</p><div id="join-result" class="result" aria-live="polite"></div></div><article class="content"><p><strong>Цель недели.</strong> Перейти от «оперирую файлами» к «делаю пространственный анализ».</p>
+<p><strong>Результат.</strong> Notebook: на входе точки и полигоны, на выходе GeoJSON или GeoPackage с плотностью и явной проверкой «сколько точек потерялось».</p>
+<h3>План занятий (9–10 часов)</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>День</th>
+<th>Практика</th>
+<th>Часы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>pandas, Shapely, чтение слоёв и инспекция</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CRS, измерения, merge и spatial join</td>
+<td>2–3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Агрегация, overlay, диагностика геометрий</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Карта, тесты, сдача notebook</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.1. Материалы для самостоятельного изучения</h3>
+<p>AutoGIS (CC BY):</p>
+<ul>
+<li>Shapely, геометрические объекты: <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-1/geometry-objects.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-1/geometry-objects.html</a></li>
+<li>Введение в GeoPandas: <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-2/geopandas-an-introduction.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-2/geopandas-an-introduction.html</a></li>
+<li>Пути к файлам: <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-2/managing-file-paths.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-2/managing-file-paths.html</a></li>
+<li>CRS и проекции: <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-2/map-projections.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-2/map-projections.html</a></li>
+<li>Point-in-polygon: <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-3/point-in-polygon-queries.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-3/point-in-polygon-queries.html</a></li>
+<li>Spatial join: <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-3/spatial-join.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-3/spatial-join.html</a></li>
+<li>Overlay: <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-4/overlay-analysis.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-4/overlay-analysis.html</a></li>
+<li>Сайт курса: <a href="https://autogis-site.readthedocs.io/en/latest/">https://autogis-site.readthedocs.io/en/latest/</a></li>
+<li>GitHub организации: <a href="https://github.com/Automating-GIS-processes">https://github.com/Automating-GIS-processes</a></li>
+<li>Notebooks: <a href="https://github.com/Automating-GIS-processes/notebooks">https://github.com/Automating-GIS-processes/notebooks</a></li>
+</ul>
+<p>Документация библиотек:</p>
+<ul>
+<li>GeoPandas user guide: <a href="https://geopandas.org/en/stable/docs/user_guide.html">https://geopandas.org/en/stable/docs/user_guide.html</a></li>
+<li><code>sjoin</code>: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.sjoin.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.sjoin.html</a></li>
+<li><code>overlay</code>: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.overlay.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.overlay.html</a></li>
+<li>Shapely manual: <a href="https://shapely.readthedocs.io/">https://shapely.readthedocs.io/</a></li>
+<li>pyproj / EPSG: <a href="https://epsg.io/">https://epsg.io/</a></li>
+</ul>
+<p>Дополнительный развёрнутый туториал по GeoPandas: <a href="https://github.com/jorisvandenbossche/geopandas-tutorial">https://github.com/jorisvandenbossche/geopandas-tutorial</a></p>
+<h3>4.2. Shapely за 20 минут</h3>
+<p>Нужно не «знать весь Shapely», а понимать, что колонка <code>geometry</code> в GeoPandas — это объекты Shapely.</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">from shapely.geometry import Point, LineString, Polygon
+
+pt = Point(37.62, 55.75)
+line = LineString([(37.62, 55.75), (37.65, 55.76)])
+poly = Polygon([(37.60, 55.74), (37.66, 55.74), (37.66, 55.77), (37.60, 55.77)])
+
+print(pt.within(poly))
+print(line.intersects(poly))
+print(poly.area)          # в квадратных единицах координат
+</code></pre></div>
+<p>QGIS: объект в режиме редактирования + инструмент «Выбрать по расположению».</p>
+<p>Предупреждение, которое стоит произнести вслух: <strong>площадь и длина имеют смысл только в подходящей проекции.</strong> В EPSG:4326 <code>poly.area</code> — не км².</p>
+<h3>4.3. Чтение, запись, CRS</h3>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">import geopandas as gpd
+from pathlib import Path
+
+districts = gpd.read_file("data/raw/districts.gpkg")
+print(districts.head())
+print(districts.crs)
+print(districts.geom_type.value_counts())
+
+# QGIS: «Сохранить слой как…» + выбор CRS
+districts_utm = districts.to_crs(32637)  # пример: UTM zone 37N для Москвы
+print(districts_utm.crs)
+
+out = Path("data/processed/districts_utm.gpkg")
+districts_utm.to_file(out, layer="districts", driver="GPKG")
+</code></pre></div>
+<p>Если нет своих полигонов — возьмите учебный набор:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">import geodatasets
+
+# районы Нью-Йорка — удобный полигональный слой для демо
+nybb_path = geodatasets.get_path("nybb")
+districts = gpd.read_file(nybb_path)
+print(districts.crs)
+districts.head()
+</code></pre></div>
+<p>Точки из CSV (частый вход аналитика):</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">import pandas as pd
+from shapely.geometry import Point
+
+df = pd.read_csv("data/raw/points.csv")  # колонки lon, lat, name
+gdf = gpd.GeoDataFrame(
+    df,
+    geometry=gpd.points_from_xy(df["lon"], df["lat"]),
+    crs="EPSG:4326",
+)
+</code></pre></div>
+<p>QGIS: «Добавить слой из текста с разделителями» + X=lon, Y=lat, CRS=EPSG:4326.</p>
+<h3>4.4. Соединение по атрибутам vs соединение по геометрии</h3>
+<p><strong>pandas перед GeoPandas.</strong> Проверьте типы, пропуски и уникальность ключей до объединения. CSV может содержать строки вместо чисел или координаты вне допустимых диапазонов.</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">import pandas as pd
+
+df = pd.read_csv("data/raw/points.csv")
+print(df.dtypes, df.isna().sum(), sep="\n")
+for col in ("lon", "lat"):
+    df[col] = pd.to_numeric(df[col], errors="coerce")
+valid = df.lon.between(-180, 180) &amp; df.lat.between(-90, 90)
+print("Некорректные координаты:", (~valid).sum())
+print("Повторные ID:", df.point_id.duplicated().sum())
+</code></pre></div>
+<p><code>set_crs</code> только назначает известный CRS координатам; <code>to_crs</code> пересчитывает координаты. Не используйте <code>set_crs</code> для устранения расхождения между слоями. Для площади небольшого района подходит локальная UTM; для обширных территорий выбирайте подходящую равноплощадную проекцию, а не Web Mercator.</p>
+<p>Следующий фрагмент с <code>population.csv</code> — дополнительное упражнение на собственном наборе данных.</p>
+<p>Если путаем <code>merge</code> и <code>sjoin</code>. Разводим явно:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python"># как Join attributes by field value
+table = pd.read_csv("data/raw/population.csv")  # district_id, population
+districts = districts.merge(table, on="district_id", how="left",
+                           validate="one_to_one")
+
+# как Join attributes by location
+joined = gpd.sjoin(points, districts, how="left", predicate="within")
+</code></pre></div>
+<h3>4.5. Пространственное соединение и обязательная проверка потерь</h3>
+<p>Сравниваем уникальные ID входных точек с ID совпавших точек, а не количество строк после join. Одна точка может попасть сразу в два перекрывающихся района. Тогда <code>len(joined)</code> и сумма совпадений перестают быть числом исходных объектов.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Предикат</th>
+<th>Что происходит с точкой</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>within</code></td>
+<td>Только строго внутри полигона; граница исключается</td>
+</tr>
+<tr>
+<td><code>intersects</code></td>
+<td>Внутри или на границе; возможны множественные совпадения</td>
+</tr>
+</tbody>
+</table></div>
+<p>Выбранная политика учебного кейса — <code>within</code>, неоднозначные совпадения останавливают вычисление. Точки на границе разбираются отдельно, не назначаются произвольно. <code>make_valid()</code> может изменить тип или состав геометрии, поэтому после исправления нужна повторная инспекция. При преобразовании координат возможна микроскопическая погрешность около границы.</p>
+<p><strong>Мини-эксперимент:</strong> создайте точку точно на общей границе двух полигонов в их исходном CRS. Сравните результаты <code>within</code> (0) и <code>intersects</code> (2). Объясните, почему нельзя безусловно заменять один предикат другим.</p>
+<p>Эталонный алгоритм со всеми проверками приведён в следующем практикуме.</p>
+<h3>4.6. Overlay (обрезка, пересечение)</h3>
+<p>Неделя 1 копировала файлы. Неделя 2 обрезает слой по границе города. Следующий пример требует собственных <code>city_boundary.gpkg</code> и <code>landuse.gpkg</code>. Для простой обрезки по маске также подходит <code>gpd.clip</code>; overlay нужен, когда важны атрибуты обоих слоёв. Проверьте CRS и геометрии перед выполнением.</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">city = gpd.read_file("data/raw/city_boundary.gpkg")
+layers = gpd.read_file("data/raw/landuse.gpkg")
+
+if city.crs != layers.crs:
+    layers = layers.to_crs(city.crs)
+
+clipped = gpd.overlay(layers, city, how="intersection")
+clipped.to_file("data/processed/landuse_city.gpkg")
+</code></pre></div>
+<p>Другие значения <code>how</code>: <code>"union"</code>, <code>"difference"</code>, <code>"symmetric_difference"</code>, <code>"identity"</code>. Картинка-схема есть в документации QGIS и в уроке AutoGIS по overlay.</p>
+<h3>4.7. Практический проект недели (на выбор)</h3>
+<h4>Вариант А. Плотность точек по районам (основной)</h4>
+<p>Эталон <code>scripts/density.py</code> рассчитан на демо-данные. В отличие от механического подсчёта строк, он проверяет ID, геометрии, CRS, множественные совпадения и районы с нулевым числом объектов.</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">from pathlib import Path
+import geopandas as gpd
+import matplotlib.pyplot as plt
+
+
+def aggregate(points, districts):
+    if points.crs is None or districts.crs is None:
+        raise ValueError('Missing CRS: inspect the source metadata')
+    if not districts['district_id'].is_unique:
+        raise ValueError('district_id must be unique')
+    if not points['point_id'].is_unique:
+        raise ValueError('point_id must be unique')
+    for layer in (points, districts):
+        if layer.geometry.isna().any() or layer.geometry.is_empty.any():
+            raise ValueError('Missing/empty geometry')
+        if not layer.is_valid.all():
+            raise ValueError('Invalid geometry')
+    metric = districts.estimate_utm_crs()
+    districts = districts.to_crs(metric).reset_index(drop=True)
+    points = points.to_crs(metric)
+    joined = gpd.sjoin(points, districts[['district_id', 'geometry']],
+                       how='left', predicate='within')
+    hits = joined[joined['index_right'].notna()].copy()
+    matched_ids = set(hits['point_id'])
+    unmatched = points[~points['point_id'].isin(matched_ids)].copy()
+    multiple = hits['point_id'].duplicated(keep=False)
+    if multiple.any():
+        raise ValueError('Overlapping districts: resolve multiple matches')
+    counts = hits.groupby('district_id').size()
+    result = districts.copy()
+    result['n_points'] = result['district_id'].map(counts).fillna(0).astype(int)
+    result['area_km2'] = result.area / 1_000_000
+    if (result['area_km2'] &lt;= 0).any():
+        raise ValueError('Non-positive area')
+    result['density'] = result['n_points'] / result['area_km2']
+    assert len(matched_ids) + len(unmatched) == len(points)
+    assert result['n_points'].sum() == len(matched_ids)
+    print(f'Total: {len(points)}, matched: {len(matched_ids)}, '
+          f'unmatched: {len(unmatched)}')
+    return result, unmatched
+
+
+if __name__ == '__main__':
+    out = Path('output')
+    out.mkdir(exist_ok=True)
+    points = gpd.read_file('data/raw/points.geojson')
+    districts = gpd.read_file('data/raw/districts.gpkg')
+    result, unmatched = aggregate(points, districts)
+    result.to_file(out / 'density.gpkg', layer='density')
+    result.to_crs(4326).to_file(out / 'density.geojson')
+    if not unmatched.empty:
+        unmatched.to_crs(4326).to_file(out / 'points_unmatched.geojson')
+    ax = result.plot(column='density', legend=True, cmap='viridis')
+    ax.set_title('POI density (count/km²)')
+    ax.set_axis_off()
+    ax.figure.savefig(out / 'density.png', dpi=150, bbox_inches='tight')
+    plt.close(ax.figure)
+</code></pre></div>
+<p>Запуск: <code>python scripts/density.py</code>. На демо: 6 точек, 4 совпадения, 2 вне районов; A=2, B=2, C=0. Площадь каждого района приблизительно 1 км², плотность соответственно около 2, 2 и 0 объектов/км². В <code>output/points_unmatched.geojson</code> — две несовпавшие точки. Откройте оба слоя в QGIS и сравните с картой.</p>
+<p><strong>Задание на понимание:</strong> искусственно продублируйте полигон с новым ID. Скрипт должен остановиться при множественном совпадении. Добавьте район без точек и убедитесь, что он не исчезает из результата.</p>
+<p>Плотность по площади не равна обеспеченности населения и не характеризует доступность по дорожной сети. В анализе реальных POI учитывайте полноту данных и различия в площади районов.</p>
+<h4>Вариант Б. 100 шейпов: обрезка по городу + единая проекция</h4>
+<p>Дополнительная задача на собственных слоях: цикл из недели 1 + <code>overlay</code> + <code>to_crs</code>. Можно взять 10 файлов вместо 100. Для демо вместо <code>city.gpkg</code> используйте <code>districts.gpkg</code> и объедините районы через <code>dissolve()</code>.</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">from pathlib import Path
+import geopandas as gpd
+
+city = gpd.read_file("data/raw/city.gpkg").to_crs(32637)
+src_dir = Path("data/processed")          # уже нормализованные имена с недели 1
+out_dir = Path("output/clipped")
+out_dir.mkdir(parents=True, exist_ok=True)
+
+for shp in sorted(src_dir.iterdir()):
+    if shp.suffix.lower() != ".shp":
+        continue
+    gdf = gpd.read_file(shp)
+    gdf = gdf.to_crs(city.crs)
+    clipped = gpd.overlay(gdf, city, how="intersection")
+    clipped.to_file(out_dir / f"{shp.stem}_clip.gpkg")
+    print(shp.stem, "объектов:", len(gdf), "→", len(clipped))
+</code></pre></div>
+<h3>4.8. Критерии приёмки недели 2</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Явно напечатаны CRS обоих слоёв до операции.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Перед <code>sjoin</code> / <code>overlay</code> CRS приведены к одному.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Есть блок «сколько точек потерялось» и хотя бы одно предложение, почему.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Площадь считалась в метрической проекции, не в 4326.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Результат сохранён в GeoPackage или GeoJSON.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Есть карта-картинка (даже простая).</li>
+</ul>
+<h3>4.9. Типичные ошибки недели 2</h3>
+<ul>
+<li><code>sjoin</code> без проверки CRS.</li>
+<li>Плотность = count / <code>gdf.area</code> в EPSG:4326.</li>
+<li><code>how="inner"</code> спрятал потери, студент думает, что «все точки на месте».</li>
+<li>Чтение shapefile с неверной кодировкой: проверьте <code>.cpg</code>, укажите фактическую кодировку, а не всегда UTF-8; для результатов используйте GPKG.</li>
+<li>Попытка <code>overlay</code> точка+полигон вместо <code>sjoin</code>.</li>
+</ul>
+</article><div class="quiz" data-answer="1" data-explain="Нужно учитывать неоднозначность по стабильному ID точки."><div class="eyebrow">Самопроверка</div><h2>Точка на общей границе двух районов. Что может дать intersects?</h2><label><input type="radio" name="q1" value="0"> Всегда ровно одно совпадение</label><label><input type="radio" name="q1" value="1"> Два совпадения</label><label><input type="radio" name="q1" value="2"> Ни одного совпадения во всех случаях</label><div class="controls"><button>Проверить ответ</button></div><div class="result" aria-live="polite">Выберите ответ.</div></div><div class="foot"><a class="secondary" href="#week1">← Python и файлы</a><button class="primary" data-complete="week2">Отметить неделю завершённой</button><a class="secondary" href="#week3">Растры и NDVI →</a></div></section><section class="page" id="week3" hidden><div class="module-head"><div class="eyebrow">PythonGIS · 03</div><h1>Растры и NDVI</h1><p>9–10 часов · Rasterio</p></div><div class="lab"><div class="eyebrow">Лабораторная 03 · калькулятор растров</div><h2>NDVI по ячейкам</h2><p>Измените отражательную способность Red и NIR в левой полосе. Остальные полосы фиксированы (NDVI = 0,2 и 0). Серый цвет показывает NoData или облачность. Это модель, а не спутниковый снимок.</p><div class="controls"><label for="red">Red <span id="red-val"></span></label><input id="red" type="range" min="0" max="100" value="20"><label for="nir">NIR <span id="nir-val"></span></label><input id="nir" type="range" min="0" max="100" value="60"><label><input id="cloud" type="checkbox" checked> Маска облачности</label></div><svg id="raster" viewBox="0 0 310 170" aria-label="Условный растр NDVI"></svg><p>Красный: отрицательный · бежевый: низкий · зелёный: повышенный · серый: NoData.</p><div id="ndvi-result" class="result" aria-live="polite"></div></div><article class="content"><p><strong>Цель недели.</strong> Перейти от векторов к растрам и зафиксировать формулу: «растр — это массив NumPy плюс метаданные (CRS, transform)».</p>
+<p><strong>Результат.</strong> Файл NDVI (GeoTIFF) и цветная визуализация в matplotlib. Простая маска облачности.</p>
+<p>Растры — массивы с геопривязкой. NDVI = (NIR − Red) / (NIR + Red), где Red — красный, NIR — ближний инфракрасный канал. Высокое положительное значение часто связано с растительностью, но индекс не является прямой мерой здоровья растений без учёта сезона, типа поверхности и условий съёмки.</p>
+<h3>План занятий (9–10 часов)</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>День</th>
+<th>Практика</th>
+<th>Часы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>NumPy, профиль, transform, NoData</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>NDVI, маски, проверка сетки и единиц</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SCL, запись GeoTIFF, проверка в QGIS</td>
+<td>2–3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Контрольные значения, интерпретация</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<h3>5.1. Материалы</h3>
+<ul>
+<li>AutoGIS, растры: <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-7/Raster-processing.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-7/Raster-processing.html</a></li>
+<li>Старый, но очень ясный разбор NDVI в экосистеме AutoGIS/CSC: <a href="https://automating-gis-processes.github.io/CSC/notebooks/L5/raster-map-algebra.html">https://automating-gis-processes.github.io/CSC/notebooks/L5/raster-map-algebra.html</a></li>
+<li>Документация Rasterio: <a href="https://rasterio.readthedocs.io/">https://rasterio.readthedocs.io/</a></li>
+<li>NumPy indexing: <a href="https://numpy.org/doc/stable/user/basics.indexing.html">https://numpy.org/doc/stable/user/basics.indexing.html</a></li>
+<li>Лабораторная UW GDA (Landsat + rasterio + NDVI) — хороший ориентир по глубине задания: <a href="https://uwgda-jupyterbook.readthedocs.io/en/latest/modules/05_Raster1_GDAL_rasterio_LS8/05_Raster1_GDAL_rasterio_LS8_Part1_exercises.html">https://uwgda-jupyterbook.readthedocs.io/en/latest/modules/05_Raster1_GDAL_rasterio_LS8/05_Raster1_GDAL_rasterio_LS8_Part1_exercises.html</a></li>
+<li>Lab 5 Introduction to GIS Programming (rasterio): <a href="https://geog-312.gishub.org/book/labs/lab_05.html">https://geog-312.gishub.org/book/labs/lab_05.html</a></li>
+<li>Короткий туториал NDVI + rasterio: <a href="https://hatarilabs.com/ih-en/ndvi-calculation-from-landsat8-images-with-python-3-and-rasterio-tutorial">https://hatarilabs.com/ih-en/ndvi-calculation-from-landsat8-images-with-python-3-and-rasterio-tutorial</a></li>
+</ul>
+<p>Где взять снимок:</p>
+<ul>
+<li>Copernicus Browser (Sentinel-2): <a href="https://browser.dataspace.copernicus.eu/">https://browser.dataspace.copernicus.eu/</a></li>
+<li>USGS EarthExplorer (Landsat): <a href="https://earthexplorer.usgs.gov/">https://earthexplorer.usgs.gov/</a></li>
+<li>Для демо заранее скачайте <strong>небольшой обрезанный</strong> фрагмент (район города, 2–3 канала). Полный Landsat на занятии не открывайте — это 10 минут ожидания и риск «у меня ноут завис».</li>
+</ul>
+<p>Каналы, которые нужны:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Спутник</th>
+<th>Red</th>
+<th>NIR</th>
+<th>Облака</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landsat 8/9 OLI</td>
+<td>B4</td>
+<td>B5</td>
+<td>QA_PIXEL</td>
+</tr>
+<tr>
+<td>Sentinel-2 MSI</td>
+<td>B04</td>
+<td>B08</td>
+<td>SCL или MSK_CLDPRB</td>
+</tr>
+</tbody>
+</table></div>
+<h3>5.2. NumPy только в объёме «нужно для растра»</h3>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">import numpy as np
+
+a = np.array([[10, 20, 30],
+              [40, 50, 60]], dtype="float32")
+
+print(a.shape)      # (2, 3) — строки, столбцы = высота, ширина растра
+print(a[0, 1])      # одна ячейка
+print(a[:, 0])      # первый столбец
+print(a &gt; 25)       # булева маска
+print(np.where(a &gt; 25, a, np.nan))
+</code></pre></div>
+<p>Broadcasting: арифметика <code>(nir - red) / (nir + red)</code> работает поэлементно по всему кадру. Это и есть калькулятор растров.</p>
+<h3>5.3. Открыть растр и посмотреть метаданные</h3>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">import rasterio
+from rasterio.plot import show
+import matplotlib.pyplot as plt
+
+path = "data/raw/B04.tif"
+
+with rasterio.open(path) as src:
+    print("CRS:", src.crs)
+    print("Размер:", src.width, "x", src.height)
+    print("Число каналов:", src.count)
+    print("Тип:", src.dtypes)
+    print("Transform:", src.transform)
+    print("Bounds:", src.bounds)
+    red = src.read(1)          # numpy-массив
+    profile = src.profile.copy()
+
+print(red.shape, red.min(), red.max())
+</code></pre></div>
+<p>QGIS: свойства растра → информация, вкладка «Информация».</p>
+<p><code>profile</code> потом понадобится, чтобы записать результат <strong>с тем же CRS и transform</strong>. Без этого получится «просто матрица», которую QGIS откроет в ячейках, но не на местности.</p>
+<h3>5.4. Расчёт NDVI и запись GeoTIFF</h3>
+<p>Перед арифметикой проверьте CRS, размеры, affine transform, NoData и физические единицы. В демо каналы уже содержат отражательную способность (<code>float32</code>), поэтому scale=1, offset=0. Это не универсальные параметры спутниковых продуктов. Например, для Landsat Collection 2 Level-2 Surface Reflectance применяется DN × 0.0000275 − 0.2 (<a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products">USGS: масштабирование</a>). У Sentinel-2 L2A используйте параметры BOA_ADD_OFFSET и BOA_QUANTIFICATION_VALUE соответствующего продукта; не применяйте коррекцию дважды к уже калиброванным GeoTIFF.</p>
+<p><code>read(masked=True)</code> учитывает доступную маску источника, <code>np.divide(..., where=...)</code> исключает деление на ноль. Не заменяйте отсутствующие значения нулями: нулевой NDVI может быть валидным. Для записи выбрано значение NoData −9999, вне обычного диапазона NDVI. На реальных данных проверяйте аномалии вместо безусловного обрезания значений до [−1, 1].</p>
+<h3>5.5. Маска облачности и согласование SCL</h3>
+<p>Sentinel-2 SCL — категориальный растр. В примере исключаются классы 0 (нет данных), 1 (дефектные), 3 (тени облаков), 8–10 (облака и перистые облака), 11 (снег/лёд). Политика зависит от цели исследования. SCL часто имеет разрешение 20 м, а Red/NIR — 10 м. Для категорий применяем nearest-neighbor, не билинейную интерполяцию. Порог яркости можно показать лишь как грубую эвристику, но не выдавать его за корректную маску облачности.</p>
+<p>Эталон <code>scripts/ndvi.py</code>:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">from pathlib import Path
+import numpy as np
+import rasterio
+import matplotlib.pyplot as plt
+from rasterio.warp import reproject, Resampling
+
+
+def reflectance(src, scale=1.0, offset=0.0):
+    # The demo is already reflectance. For actual DN set scale/offset
+    # using the metadata of each original band.
+    return src.read(1, masked=True).astype('float32').filled(np.nan) * scale + offset
+
+
+def calculate_ndvi(red_path, nir_path, scl_path, out_path):
+    with rasterio.open(red_path) as r, rasterio.open(nir_path) as n:
+        for src in (r, n):
+            print(src.name, src.crs, src.shape, src.dtypes)
+        if r.crs is None or (r.crs, r.transform, r.shape) != (n.crs, n.transform, n.shape):
+            raise ValueError('Bands must have the same valid CRS and grid')
+        red, nir = reflectance(r), reflectance(n)
+        profile = r.profile.copy()
+        denominator = nir + red
+        valid = np.isfinite(red) &amp; np.isfinite(nir) &amp; (denominator != 0)
+        ndvi = np.full(red.shape, np.nan, dtype='float32')
+        np.divide(nir-red, denominator, out=ndvi, where=valid)
+        if scl_path is not None:
+            # Nearest-neighbor alignment for categorical SCL.
+            with rasterio.open(scl_path) as s:
+                scl = np.zeros(r.shape, dtype='uint8')
+                reproject(source=s.read(1), destination=scl,
+                          src_transform=s.transform, src_crs=s.crs,
+                          src_nodata=s.nodata, dst_transform=r.transform,
+                          dst_crs=r.crs, dst_nodata=0,
+                          resampling=Resampling.nearest)
+            ndvi[np.isin(scl, [0, 1, 3, 8, 9, 10, 11])] = np.nan
+    finite = np.isfinite(ndvi)
+    print(f'Valid pixels: {finite.sum()} / {ndvi.size}')
+    if not finite.any():
+        raise ValueError('No valid NDVI pixels')
+    print('NDVI range:', np.nanmin(ndvi), np.nanmax(ndvi))
+    profile.update(driver='GTiff', dtype='float32', count=1,
+                   nodata=-9999, compress='lzw')
+    with rasterio.open(out_path, 'w', **profile) as dst:
+        dst.write(np.where(finite, ndvi, -9999).astype('float32'), 1)
+    return ndvi
+
+
+if __name__ == '__main__':
+    raw, out = Path('data/raw'), Path('output')
+    out.mkdir(exist_ok=True)
+    ndvi = calculate_ndvi(raw/'B04.tif', raw/'B08.tif',
+                          raw/'SCL.tif', out/'ndvi.tif')
+    fig, ax = plt.subplots(figsize=(8, 4))
+    im = ax.imshow(ndvi, cmap='RdYlGn', vmin=-1, vmax=1)
+    ax.set_title('NDVI (synthetic reflectance)')
+    ax.set_axis_off()
+    fig.colorbar(im, ax=ax, label='NDVI')
+    fig.savefig(out/'ndvi.png', dpi=150, bbox_inches='tight')
+    plt.close(fig)
+</code></pre></div>
+<p>Запуск: <code>python scripts/ndvi.py</code>. Ожидаемые значения демо: NDVI 0.5, 0.2, 0.0 по трём полосам; 29 500 валидных пикселей из 30 000 (98.33%); 500 исключены масками. Откройте <code>output/ndvi.tif</code> в QGIS. Сравните CRS, размер и transform с B04. В условных данных нет реальных облаков и растительности.</p>
+<p><strong>Дополнительная задача:</strong> сформируйте SCL с более грубой сеткой и проверьте совмещение; измените Red/NIR так, чтобы знаменатель был равен нулю, и проверьте NoData. Для реального Landsat используйте QA_PIXEL и QA_RADSAT согласно документации USGS, а не SCL. Отдельно укажите метод подготовки отражательной способности.</p>
+<h3>5.6. Чего нет на этой неделе</h3>
+<ul>
+<li>Ресемплинг непрерывных спектральных каналов с выбором метода и анализом погрешности.</li>
+<li>Полная обработка многоканальных спутниковых продуктов, радиометрическая коррекция и мозаики. Приведение категориального SCL к сетке Red/NIR уже показано.</li>
+<li>Большие мозаики и COG на весь регион.</li>
+</ul>
+<p>Если каналы уже приведены к одной сетке (мы выгрузили их обрезанными из QGIS) — этого достаточно. Можно прочитать раздел Rasterio про <code>reproject</code>: <a href="https://rasterio.readthedocs.io/en/stable/topics/reproject.html">https://rasterio.readthedocs.io/en/stable/topics/reproject.html</a></p>
+<h3>5.7. Критерии приёмки недели 3</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Напечатаны CRS, размер, dtype исходных каналов.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Каналы приведены к <code>float</code> до деления.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Деление на ноль обработано.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>NDVI записан в GeoTIFF <strong>с тем же transform и CRS</strong>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Файл открывается в QGIS и ложится на те же координаты, что исходный снимок.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Есть PNG/рисунок matplotlib.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Обработаны NoData и маска SCL/QA; согласованы сетки, описано масштабирование.</li>
+</ul>
+<h3>5.8. Типичные ошибки недели 3</h3>
+<ul>
+<li>Считали NDVI в <code>uint16</code> — получили нули и переполнения.</li>
+<li>Записали массив без <code>profile</code> / с другим размером.</li>
+<li>Смешали B8A и B08, B05 Landsat с B05 Sentinel.</li>
+<li>Открыли полный лист Landsat и пытались <code>imshow</code> всего кадра.</li>
+<li>Забыли, что два канала могут быть в разных разрешениях.</li>
+</ul>
+</article><div class="quiz" data-answer="2" data-explain="NDVI не определён при нулевом знаменателе."><div class="eyebrow">Самопроверка</div><h2>Что делать, если Red + NIR равно нулю?</h2><label><input type="radio" name="q2" value="0"> Заменить знаменатель единицей</label><label><input type="radio" name="q2" value="1"> Записать NDVI = 1</label><label><input type="radio" name="q2" value="2"> Отметить результат как NoData</label><div class="controls"><button>Проверить ответ</button></div><div class="result" aria-live="polite">Выберите ответ.</div></div><div class="foot"><a class="secondary" href="#week2">← Векторный анализ</a><button class="primary" data-complete="week3">Отметить неделю завершённой</button><a class="secondary" href="#week4">API и веб-карты →</a></div></section><section class="page" id="week4" hidden><div class="module-head"><div class="eyebrow">PythonGIS · 04</div><h1>API и веб-карты</h1><p>10 часов · итоговый проект</p></div><div class="lab"><div class="eyebrow">Лабораторная 04 · публикация</div><h2>Карта как набор слоёв</h2><p>Включайте и выключайте тематическую заливку и исходные точки. Эта схема показывает принцип LayerControl; настоящая Folium-карта создаётся скриптом из практикума.</p><div class="controls"><label><input id="layer-districts" type="checkbox" checked> Плотность</label><label><input id="layer-points" type="checkbox" checked> Точки</label></div><svg id="publish-map" viewBox="0 0 420 330" aria-label="Схема тематической карты"></svg><div id="publish-result" class="result" aria-live="polite"></div></div><article class="content"><p><strong>Цель недели.</strong> Собрать недели 1–3 в один предъявляемый результат: данные из открытого API → пространственная агрегация → HTML-карта.</p>
+<p>Сетевой анализ (osmnx + networkx) в курс не входит. Это отдельное направление; если нужно — это неделя 6 AutoGIS.</p>
+<h3>План занятий (10 часов)</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>День</th>
+<th>Практика</th>
+<th>Часы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HTTP, JSON, кэширование, лицензии</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Overpass, повторение spatial join</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Folium, хороплет, кластеры, атрибуция</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Итоговый проект, проверка, защита</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.1. Материалы</h3>
+<ul>
+<li>Folium в AutoGIS: <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-5/interactive-maps.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-5/interactive-maps.html</a></li>
+<li>Статические карты AutoGIS: <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-5/static-maps.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-5/static-maps.html</a></li>
+<li>Folium + GeoPandas gallery: <a href="https://geopandas.org/en/latest/gallery/plotting_with_folium.html">https://geopandas.org/en/latest/gallery/plotting_with_folium.html</a></li>
+<li>Интерактивные карты в книге PythonGIS: <a href="https://pythongis.org/part2/chapter-08/nb/03-interactive-maps.html">https://pythongis.org/part2/chapter-08/nb/03-interactive-maps.html</a></li>
+<li>Overpass API: <a href="https://wiki.openstreetmap.org/wiki/Overpass_API">https://wiki.openstreetmap.org/wiki/Overpass_API</a></li>
+<li>Overpass Turbo (песочница запросов): <a href="https://overpass-turbo.eu/">https://overpass-turbo.eu/</a></li>
+<li>Nominatim usage policy: <a href="https://operations.osmfoundation.org/policies/nominatim/">https://operations.osmfoundation.org/policies/nominatim/</a></li>
+<li>requests: <a href="https://requests.readthedocs.io/">https://requests.readthedocs.io/</a></li>
+</ul>
+<h3>6.2. requests + JSON</h3>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">import requests
+
+url = "https://nominatim.openstreetmap.org/search"
+params = {"q": "Buffalo, New York", "format": "json", "limit": 1}
+headers = {"User-Agent": "pythongis-course/1.0 (student@example.com)"}
+
+r = requests.get(url, params=params, headers=headers, timeout=30)
+r.raise_for_status()
+data = r.json()
+if not data:
+    raise ValueError("Геокодер не вернул результатов")
+print(data[0]["lat"], data[0]["lon"], data[0]["display_name"])
+</code></pre></div>
+<p>Правила публичного Nominatim: максимум 1 запрос/секунду, идентифицирующий User-Agent, атрибуция и кэширование. Замените <code>student@example.com</code> на действительный контакт, не запускайте массовое геокодирование на публичном сервисе. Пример — демонстрационный одиночный запрос. Для группы используйте один заранее сохранённый ответ. См. <a href="https://operations.osmfoundation.org/policies/nominatim/">политику Nominatim</a>.</p>
+<h3>6.3. Overpass: аптеки, зарядки, школы и другие POI</h3>
+<p>Overpass отдаёт объекты OSM, а не официальные реестры. Для реальной задачи сначала выберите небольшой bounding box в Overpass Turbo. Координаты bbox в порядке south, west, north, east; пример ниже — небольшой фрагмент Хельсинки. Не используйте его с условными полигонами из демо.</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">from pathlib import Path
+import json
+import requests
+
+query = """
+[out:json][timeout:30];
+nwr["amenity"="pharmacy"](60.15,24.90,60.20,25.00);
+out center tags;
+"""
+cache = Path("data/raw/osm_pharmacies.json")
+if cache.exists():
+    payload = json.loads(cache.read_text(encoding="utf-8"))
+else:
+    response = requests.post(
+        "https://overpass-api.de/api/interpreter",
+        data={"data": query}, timeout=60,
+        headers={"User-Agent": "pythongis-course/1.0"},
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if "remark" in payload or "elements" not in payload:
+        raise ValueError("Incomplete or invalid Overpass response")
+    cache.write_text(json.dumps(payload), encoding="utf-8")
+</code></pre></div>
+<p>При 429/503 или тайм-ауте не запускайте бесконечные повторы; используйте кэш или офлайн-ответ. Не меняйте запрос, сохраняя прежнее имя файла кэша: храните запрос, время выгрузки и endpoint в README. <code>out center</code> у линий и полигонов возвращает условный центр ограничивающего прямоугольника, который может оказаться вне объекта. Поэтому пространственная привязка таких POI приблизительна.</p>
+<p><strong>Офлайн-режим:</strong> <code>data/raw/overpass_demo.json</code> имитирует схему ответа API. Это синтетические данные, не OSM. Разбор JSON одинаков для обоих вариантов; ID составлен из типа OSM и числового ID, поскольку ID узла, линии и отношения могут совпадать. Не смешивайте результаты разных дат без проверки.</p>
+<p>Для реальной выгрузки соблюдайте <a href="https://www.openstreetmap.org/copyright">условия использования OSM и атрибуцию</a>, а также условия публичного Overpass. В группе преподаватель делает одну выгрузку и раздаёт кэш.</p>
+<h3>6.4. Агрегация из недели 2 на живых данных</h3>
+<p>Дальше повторяем уже знакомый пайплайн: <code>to_crs</code> → <code>sjoin</code> → count / density → проверка потерь. Не придумываем новый метод на последней неделе.</p>
+<h3>6.5. Folium: маркеры, кластеры и хороплет</h3>
+<p>Карта должна объяснять метод: точки показывают местоположение, хороплет — плотность по районам, HeatMap — лишь визуальная интенсивность, зависящая от масштаба и параметров ядра. Это не эквивалент плотности на км². Для Folium преобразуйте геометрию в EPSG:4326; маркеры принимают [lat, lon], GeoJSON — [lon, lat].</p>
+<p>Эталон <code>scripts/final_map.py</code> использует функцию <code>aggregate</code> из недели 2, чтобы не повторять методику:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-python">from pathlib import Path
+import json
+import html
+import geopandas as gpd
+import pandas as pd
+import folium
+from folium.plugins import MarkerCluster, HeatMap
+from density import aggregate
+
+
+def parse_overpass(payload):
+    rows = []
+    for el in payload['elements']:
+        loc = el if el['type'] == 'node' else el.get('center', {})
+        if 'lon' not in loc or 'lat' not in loc:
+            continue
+        rows.append(dict(point_id=f"{el['type']}/{el['id']}",
+                         name=el.get('tags', {}).get('name') or 'POI',
+                         lon=loc['lon'], lat=loc['lat']))
+    if not rows:
+        raise ValueError('API returned no usable coordinates')
+    df = pd.DataFrame(rows).drop_duplicates('point_id')
+    return gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(df.lon, df.lat),
+                            crs=4326)
+
+
+def make_map(points, districts, path):
+    pts, areas = points.to_crs(4326), districts.to_crs(4326)
+    center = [pts.geometry.y.mean(), pts.geometry.x.mean()]
+    m = folium.Map(location=center, zoom_start=13, tiles='CartoDB positron')
+    folium.Choropleth(geo_data=areas.to_json(), data=areas,
+                     columns=['district_id', 'density'],
+                     key_on='feature.properties.district_id',
+                     fill_color='YlGnBu', legend_name='POI / km²',
+                     name='Density', fill_opacity=0.65).add_to(m)
+    cluster = MarkerCluster(name='POI').add_to(m)
+    for _, row in pts.iterrows():
+        folium.Marker([row.geometry.y, row.geometry.x],
+                      popup=html.escape(str(row['name']))).add_to(cluster)
+    HeatMap(list(zip(pts.geometry.y, pts.geometry.x)),
+            name='Heatmap', show=False).add_to(m)
+    minx, miny, maxx, maxy = areas.total_bounds
+    m.fit_bounds([[miny, minx], [maxy, maxx]])
+    folium.LayerControl().add_to(m)
+    m.save(path)
+
+
+if __name__ == '__main__':
+    payload = json.loads(Path('data/raw/overpass_demo.json').read_text())
+    points = parse_overpass(payload)
+    districts = gpd.read_file('data/raw/districts.gpkg')
+    result, unmatched = aggregate(points, districts)
+    Path('output').mkdir(exist_ok=True)
+    make_map(points, result, 'output/demo_map.html')
+</code></pre></div>
+<p>Запуск: <code>python scripts/final_map.py</code>. Откройте <code>output/demo_map.html</code> в браузере: три района с плотностью 2/2/0, шесть точек, переключатели слоёв и легенда. Две точки расположены за пределами районов. Это демонстрационная территория, а не карта фактических POI.</p>
+<p>HTML не требует запущенного Python, но по умолчанию Folium загружает JS/CSS и картографические тайлы из сети. Для полностью автономного просмотра нужно локально разместить ресурсы Leaflet и подложку или отключить подложку и настроить локальные зависимости. При реальных данных OSM добавьте видимую атрибуцию источника POI помимо атрибуции картографических тайлов.</p>
+<p>Для быстрого просмотра также подходит <code>gdf.explore()</code>; в окружении предусмотрен <code>mapclassify</code>.</p>
+<h3>6.6. Финальный проект (3–4 дня)</h3>
+<p>Выберите один режим: автономный демонстрационный кейс (полный метод на синтетических данных) или реальный кейс своего города (предпочтительно для портфолио). В автономном режиме обоснуйте отсутствие сетевого запроса и продемонстрируйте разбор сохранённого JSON; реальные данные и ограничения описываются отдельно.</p>
+<p><strong>Задание:</strong></p>
+<ol>
+<li>Получить через открытый API или из сохранённого ответа один тип точечных данных: аптеки, зарядки электромобилей, школы, пункты выдачи, станции метро.</li>
+<li>Взять полигоны районов / муниципалитетов своего города (решение администрации, Humanitarian Data Exchange, OSM administrative boundary).</li>
+<li>Посчитать число объектов и плотность на км².</li>
+<li>Обязательно написать, сколько точек не попало в границы и почему.</li>
+<li>Собрать интерактивную HTML-карту: кластеры точек + хороплет плотности.</li>
+<li>Короткий markdown в начале notebook: вопрос, данные, метод, ограничение («OSM неполон», «граница города 2020 года» и т.д.).</li>
+</ol>
+<p><strong>Тема-заменитель ДТП.</strong> Официальные выгрузки ДТП часто требуют регистрации. Если в городе есть открытый портал (data.gov / региональный data-портал) — можно взять его CSV.</p>
+<p>Порталы, которые стоит держать под рукой:</p>
+<ul>
+<li>Humanitarian Data Exchange: <a href="https://data.humdata.org/">https://data.humdata.org/</a></li>
+<li>OSM Boundaries через Overpass / <a href="https://www.openstreetmap.org/">https://www.openstreetmap.org/</a></li>
+<li>data.gov: <a href="https://www.data.gov/">https://www.data.gov/</a></li>
+<li>Для РФ: data.gov.ru и региональные порталы открытых данных (качество разное — проверяйте CRS и кодировку).</li>
+</ul>
+<h3>6.7. Критерии приёмки финала</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Данные скачаны кодом, получены из документированного кэша или путь к ручной выгрузке воспроизводим.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Есть пространственная агрегация, не только «поставил маркеры».</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Есть проверка потерь join.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Площадь в метрической проекции.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>HTML-карта открывается в браузере без запуска Python.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>В markdown есть раздел «ограничения данных».</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Код читается сверху вниз, без ручных правок ячеек с абсолютными путями конкретного компьютера.</li>
+</ul>
+<h3>6.8. Рубрика оценивания финального проекта</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th>Баллы</th>
+<th>Что проверяет преподаватель</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Воспроизводимость</td>
+<td>20</td>
+<td>Чистый запуск, относительные пути, окружение, источники</td>
+</tr>
+<tr>
+<td>Контроль качества</td>
+<td>25</td>
+<td>CRS, валидность, уникальные ID, баланс точек, неоднозначности</td>
+</tr>
+<tr>
+<td>Пространственный метод</td>
+<td>25</td>
+<td>Верная агрегация, площадь, единицы, нулевые районы</td>
+</tr>
+<tr>
+<td>Карта и артефакты</td>
+<td>20</td>
+<td>HTML, легенда, слои, атрибуция, GPKG/GeoJSON</td>
+</tr>
+<tr>
+<td>Интерпретация</td>
+<td>10</td>
+<td>Вопрос, выводы, ограничения данных</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td><strong>100</strong></td>
+<td>Рекомендуемый порог — 70, без критических ошибок</td>
+</tr>
+</tbody>
+</table></div>
+<p>Критические ошибки независимо от балла: перезапись исходников, неверная CRS для площади, необъяснённый двойной подсчёт или отсутствие воспроизводимого результата. После исправления можно пересдать. NDVI — отдельный зачёт недели 3; включение его в финал необязательно, но приветствуется как расширение.</p>
+<p><strong>Самопроверка перед защитой:</strong> ответьте, почему выбрали CRS и предикат; чем площадь отличается от доступности; как проверили несовпадения; почему карта не доказывает полноту реестра.</p>
+<h3>6.9. Рекомендация для самостоятельного изучения после</h3>
+<ul>
+<li>OSMnx + networkx (неделя 6 AutoGIS): <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-6/retrieve-data-from-openstreetmap.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-6/retrieve-data-from-openstreetmap.html</a></li>
+<li>OSMnx docs: <a href="https://osmnx.readthedocs.io/">https://osmnx.readthedocs.io/</a></li>
+<li>Книга PythonGIS (Tenkanen, Heikinheimo, Fink и др.): <a href="https://pythongis.org/">https://pythongis.org/</a></li>
+</ul>
+</article><div class="quiz" data-answer="1" data-explain="Карта должна быть воспроизводимой, а ограничения источников — явными."><div class="eyebrow">Самопроверка</div><h2>Что нужно проверить перед публикацией карты?</h2><label><input type="radio" name="q3" value="0"> Только цвет маркеров</label><label><input type="radio" name="q3" value="1"> CRS, потери join, метод и ограничения данных</label><label><input type="radio" name="q3" value="2"> Только название проекта</label><div class="controls"><button>Проверить ответ</button></div><div class="result" aria-live="polite">Выберите ответ.</div></div><div class="foot"><a class="secondary" href="#week3">← Растры и NDVI</a><button class="primary" data-complete="week4">Отметить неделю завершённой</button><a class="secondary" href="#resources">Библиотека ссылок →</a></div></section><section class="page" id="resources" hidden><div class="module-head"><div class="eyebrow">PythonGIS · —</div><h1>Библиотека ссылок</h1><p>Источники и документация</p></div><article class="content"><h3>Курсы и учебники</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Ресурс</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://autogis-site.readthedocs.io/en/latest/">https://autogis-site.readthedocs.io/en/latest/</a></td>
+<td>Основной донор уроков GeoPandas / Folium / raster</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Automating-GIS-processes">https://github.com/Automating-GIS-processes</a></td>
+<td>Исходники, environment, старые версии</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Automating-GIS-processes/notebooks">https://github.com/Automating-GIS-processes/notebooks</a></td>
+<td>Готовые notebook’и</td>
+</tr>
+<tr>
+<td><a href="https://geo-python-site.readthedocs.io/">https://geo-python-site.readthedocs.io/</a></td>
+<td>Базовый синтаксис для отстающих</td>
+</tr>
+<tr>
+<td><a href="https://github.com/geo-python/site">https://github.com/geo-python/site</a></td>
+<td>Исходники Geo-Python</td>
+</tr>
+<tr>
+<td><a href="https://pythongis.org/">https://pythongis.org/</a></td>
+<td>Современная книга тех же авторов</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jorisvandenbossche/geopandas-tutorial">https://github.com/jorisvandenbossche/geopandas-tutorial</a></td>
+<td>Ещё один хороший GeoPandas-трек</td>
+</tr>
+<tr>
+<td><a href="https://uwgda-jupyterbook.readthedocs.io/">https://uwgda-jupyterbook.readthedocs.io/</a></td>
+<td>Глубокая растровая лабораторная</td>
+</tr>
+<tr>
+<td><a href="https://geog-312.gishub.org/">https://geog-312.gishub.org/</a></td>
+<td>Введение в GIS programming, lab по rasterio</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Документация инструментов</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Ресурс</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://geopandas.org/">https://geopandas.org/</a></td>
+<td>Вектор</td>
+</tr>
+<tr>
+<td><a href="https://shapely.readthedocs.io/">https://shapely.readthedocs.io/</a></td>
+<td>Геометрии</td>
+</tr>
+<tr>
+<td><a href="https://rasterio.readthedocs.io/">https://rasterio.readthedocs.io/</a></td>
+<td>Растр</td>
+</tr>
+<tr>
+<td><a href="https://numpy.org/doc/stable/">https://numpy.org/doc/stable/</a></td>
+<td>Массивы</td>
+</tr>
+<tr>
+<td><a href="https://python-visualization.github.io/folium/">https://python-visualization.github.io/folium/</a></td>
+<td>Карты</td>
+</tr>
+<tr>
+<td><a href="https://docs.python.org/3/library/pathlib.html">https://docs.python.org/3/library/pathlib.html</a></td>
+<td>Пути</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Данные</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Ресурс</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://geodatasets.readthedocs.io/">https://geodatasets.readthedocs.io/</a></td>
+<td>Учебные векторы одной строкой</td>
+</tr>
+<tr>
+<td><a href="https://www.naturalearthdata.com/">https://www.naturalearthdata.com/</a></td>
+<td>Страны, города, физика</td>
+</tr>
+<tr>
+<td><a href="https://browser.dataspace.copernicus.eu/">https://browser.dataspace.copernicus.eu/</a></td>
+<td>Sentinel-2</td>
+</tr>
+<tr>
+<td><a href="https://earthexplorer.usgs.gov/">https://earthexplorer.usgs.gov/</a></td>
+<td>Landsat</td>
+</tr>
+<tr>
+<td><a href="https://overpass-turbo.eu/">https://overpass-turbo.eu/</a></td>
+<td>Конструктор OSM-запросов</td>
+</tr>
+<tr>
+<td><a href="https://data.humdata.org/">https://data.humdata.org/</a></td>
+<td>Админграницы и гуманитарные слои</td>
+</tr>
+<tr>
+<td><a href="https://www.data.gov/">https://www.data.gov/</a></td>
+<td>Открытые данные США</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Видео AutoGIS</h3>
+<p>Плейлист лекций предыдущих лет ищите на канале курса / страницах lesson overview, например <a href="https://autogis-site.readthedocs.io/en/latest/lessons/lesson-2/overview.html">https://autogis-site.readthedocs.io/en/latest/lessons/lesson-2/overview.html</a> — у многих уроков встроены записи.</p>
+</article><div class="foot"><a class="secondary" href="#week4">← API и веб-карты</a><a class="secondary" href="#notebook">Шаблон notebook →</a></div></section><section class="page" id="notebook" hidden><div class="module-head"><div class="eyebrow">PythonGIS · —</div><h1>Шаблон notebook</h1><p>Воспроизводимый отчёт</p></div><article class="content"><p>Создайте notebook в Jupyter и добавьте следующие заголовки в Markdown-ячейки (не сохраняйте этот текст как файл <code>.ipynb</code> напрямую: формат notebook — JSON).</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-markdown"># Неделя N. Название
+
+## Вопрос
+Что считаем и зачем это нужно аналитику, а не «чтобы попробовать библиотеку».
+
+## Данные
+- источник
+- дата выгрузки
+- CRS исходников
+- лицензия
+
+## Метод
+1. чтение
+2. проверка CRS
+3. операция
+4. валидация (сколько объектов потеряли)
+5. запись результата
+
+## Ограничения
+Что этот анализ *не* доказывает.
+</code></pre></div>
+</article><div class="foot"><a class="secondary" href="#resources">← Библиотека ссылок</a><a class="secondary" href="#appendix">Контроль качества →</a></div></section><section class="page" id="appendix" hidden><div class="module-head"><div class="eyebrow">PythonGIS · —</div><h1>Контроль качества</h1><p>Контрольные значения и диагностика</p></div><article class="content"><h3>9.1. Быстрый запуск</h3>
+<p>Распакуйте <code>pythongis-practice.zip</code>, создайте окружение из <code>environment.yml</code>, активируйте его. В терминале из корня выполните по порядку:</p>
+<div class="codewrap"><button class="copy" type="button">Копировать</button><pre><code class="language-bash">python scripts/make_demo.py
+python scripts/normalize_shp.py
+python scripts/density.py
+python scripts/ndvi.py
+python scripts/final_map.py
+python -m pytest -q
+</code></pre></div>
+<p>Генератор не перезаписывает непустой <code>data/raw</code>. Нормализация отказывается заменять существующие результаты. Для нового чистого прогона создайте отдельную копию распакованного комплекта. Скрипты агрегации, NDVI и карты могут обновлять файлы в <code>output</code> — это разрешённая область результатов.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Файл входа</th>
+<th>Содержание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>districts.gpkg</code></td>
+<td>3 смежных квадрата в UTM 37N, каждый 1 км²</td>
+</tr>
+<tr>
+<td><code>points.csv</code>, <code>points.geojson</code>, <code>amenities.geojson</code></td>
+<td>6 синтетических точек, 4 внутри районов, 2 вне</td>
+</tr>
+<tr>
+<td><code>Districts-North.*</code>, <code>DISTRICTS south.*</code>, <code>districts_final.*</code></td>
+<td>3 семьи shapefile</td>
+</tr>
+<tr>
+<td><code>B04.tif</code>, <code>B08.tif</code>, <code>SCL.tif</code></td>
+<td>100 × 300 пикселей, 10 м, условные каналы</td>
+</tr>
+<tr>
+<td><code>overpass_demo.json</code></td>
+<td>Синтетический ответ API</td>
+</tr>
+</tbody>
+</table></div>
+<h3>9.2. Контрольные результаты</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Ожидаемое значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Число скопированных слоёв</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Пространственный баланс</td>
+<td>6 = 4 совпавших + 2 несовпавших</td>
+</tr>
+<tr>
+<td>Плотность A / B / C</td>
+<td>≈ 2 / 2 / 0 ед./км²</td>
+</tr>
+<tr>
+<td>NDVI для трёх полос</td>
+<td>≈ 0.5 / 0.2 / 0.0</td>
+</tr>
+<tr>
+<td>Валидные пиксели после маски</td>
+<td>29 500 из 30 000</td>
+</tr>
+<tr>
+<td>Карта</td>
+<td>3 района, 6 маркеров, легенда и переключатели</td>
+</tr>
+</tbody>
+</table></div>
+<h3>9.3. Диагностика: от ошибки к причине</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>Ядро Jupyter и активное окружение; <code>sys.executable</code></td>
+</tr>
+<tr>
+<td><code>FileNotFoundError</code></td>
+<td><code>Path.cwd()</code>, <code>Path.exists()</code>, относительные пути</td>
+</tr>
+<tr>
+<td><code>CRS mismatch</code></td>
+<td>Метаданные источника и <code>to_crs</code>, а не назначение случайного EPSG</td>
+</tr>
+<tr>
+<td>join даёт больше строк, чем точек</td>
+<td>Пересечение границ районов, повторные ID</td>
+</tr>
+<tr>
+<td>NDVI не совпадает с QGIS</td>
+<td>Scale/offset, NoData, порядок каналов, transform, маска</td>
+</tr>
+<tr>
+<td>HTML без подложки</td>
+<td>Интернет, доступ к тайлам, CDN, консоль браузера</td>
+</tr>
+</tbody>
+</table></div>
+<h3>9.4. Вопросы для самопроверки с ответами</h3>
+<ol>
+<li><strong>Почему <code>.shp</code> недостаточно?</strong> Геометрия, индекс, атрибуты и описание CRS находятся в разных файлах; набор следует сохранять целиком.</li>
+<li><strong>Что отличает <code>set_crs</code> от <code>to_crs</code>?</strong> Первое меняет описание известных координат, второе преобразует сами координаты.</li>
+<li><strong>Почему <code>len(joined)</code> не равно числу POI?</strong> Пространственное соединение может размножать строки при нескольких совпадениях; нужны устойчивые ID.</li>
+<li><strong>Почему NDVI нужно считать после калибровки?</strong> Аддитивные смещения меняют числитель и знаменатель отношения; некалиброванные DN могут дать иной индекс.</li>
+<li><strong>Почему SCL нельзя пересчитывать билинейно?</strong> Коды классов — категории; их среднее не имеет физического смысла.</li>
+<li><strong>Можно ли считать плотность POI по карте HeatMap?</strong> Нет, это визуальная интенсивность, а не нормированная площадь административного района.</li>
+</ol>
+<h3>9.5. Источники и границы проверки</h3>
+<p>Основная структура и исходные ссылки — из предоставленной рабочей программы «Python для ГИС-аналитика». Дополнения включают методику проверки, упражнения и автономные эталоны. Ключевые технические ориентиры: <a href="https://github.com/conda-forge/miniforge">Miniforge</a>, <a href="https://geopandas.org/en/stable/docs/user_guide.html">GeoPandas</a>, <a href="https://rasterio.readthedocs.io/en/stable/topics/masks.html">Rasterio: маски</a>, <a href="https://rasterio.readthedocs.io/en/stable/topics/reproject.html">Rasterio: перепроецирование</a>, <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products">USGS: scale factor</a>, <a href="https://operations.osmfoundation.org/policies/nominatim/">OSM Nominatim</a>, <a href="https://www.openstreetmap.org/copyright">OSM copyright</a>.</p>
+<p>Эталонные сценарии проверены на синтетическом наборе в локальном окружении; обращения к живым API, реальные снимки и установка предложенного conda-окружения на всех ОС не тестировались. Внешние ссылки из исходной программы сохранены как справочные; их доступность и лицензия конкретного набора могут измениться.</p>
+</article><div class="foot"><a class="secondary" href="#notebook">← Шаблон notebook</a></div></section></main></div><script>const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let done=[];try{done=JSON.parse(localStorage.getItem('pythongis-progress-v1')||'[]');if(!Array.isArray(done))done=[]}catch{};
+const pages=$$('.page'), weekIds=['week1','week2','week3','week4'];
+function progress(){const n=weekIds.filter(x=>done.includes(x)).length;$('#progress-text').textContent=`${n} из 4 недель`;$('#progress-bar').style.width=`${n*25}%`;$$('.nav a').forEach(a=>a.classList.toggle('done',done.includes(a.hash.slice(1))));$$('[data-complete]').forEach(b=>b.textContent=done.includes(b.dataset.complete)?'✓ Неделя завершена':'Отметить неделю завершённой');}
+function show(){let id=location.hash.slice(1)||'home';if(!pages.some(p=>p.id===id))id='home';pages.forEach(p=>p.hidden=p.id!==id);$$('.nav a').forEach(a=>{let active=a.hash==='#'+id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('#sidebar').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');window.scrollTo(0,0);document.title=$('#'+id+' h1').textContent+' · PythonGIS';}
+window.addEventListener('hashchange',show);$('#menu').onclick=()=>{let open=$('#sidebar').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open))};
+$$('[data-complete]').forEach(b=>b.onclick=()=>{let id=b.dataset.complete;done=done.includes(id)?done.filter(x=>x!==id):[...done,id];try{localStorage.setItem('pythongis-progress-v1',JSON.stringify(done))}catch{}progress()});
+$$('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.parentElement.querySelector('code').textContent);b.textContent='Скопировано'}catch{let range=document.createRange();range.selectNodeContents(b.parentElement.querySelector('code'));let s=window.getSelection();s.removeAllRanges();s.addRange(range);b.textContent='Выделено'}setTimeout(()=>b.textContent='Копировать',1300)});
+$$('.quiz').forEach(q=>{let b=$('button',q);b.onclick=()=>{let choice=$('input:checked',q);$('.result',q).textContent=!choice?'Выберите вариант.':(choice.value===q.dataset.answer?'Верно. ':'Не совсем. ')+q.dataset.explain;};});
+// 1. File family and normalization
+const f1=$('#file-lab');function fileLab(){let stem=$('#file-name').value.trim().toLowerCase().replace(/[-\s]+/g,'_').replace(/_+/g,'_');let files=['.shp','.shx','.dbf','.prj','.cpg'];$('#file-result').textContent=stem?files.map(ext=>stem+ext).join('\n'):'Введите имя слоя.';};$('#file-name').oninput=fileLab;fileLab();
+// 2. A deliberately simple planar model, not an actual CRS transformation.
+const rects=[{id:'A',x:20,y:25,w:160,h:140},{id:'B',x:180,y:25,w:160,h:140},{id:'C',x:20,y:165,w:160,h:140}];let pts=[[80,75],[135,120],[225,90],[285,125],[180,100],[380,225]];let drag=null;const map=$('#join-map');function svgEl(tag,attrs,parent){let e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e;}
+function renderJoin(){map.replaceChildren();let intersects=$('#predicate').value==='intersects';let counts=[0,0,0],matched=0,multiple=0;rects.forEach((r,i)=>{svgEl('rect',{x:r.x,y:r.y,width:r.w,height:r.h,fill:['#c9e3ce','#d7e9ed','#e6e9d7'][i],stroke:'#638377','stroke-width':1.5},map);let t=svgEl('text',{x:r.x+12,y:r.y+22,fill:'#24483d','font-size':15},map);t.textContent=r.id});pts.forEach(([x,y],i)=>{let hits=rects.map((r,j)=>{let hit=intersects?x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h:x>r.x&&x<r.x+r.w&&y>r.y&&y<r.y+r.h;return hit?j:-1}).filter(j=>j>=0);if(hits.length)matched++;if(hits.length>1)multiple++;hits.forEach(j=>counts[j]++);let c=svgEl('circle',{cx:x,cy:y,r:8,fill:hits.length>1?'#a56b20':hits.length?'#17694f':'#bd4a3e',stroke:'#fff','stroke-width':2,tabindex:0,role:'button','aria-label':`Точка ${i+1}, совпадений ${hits.length}`,'data-point':i},map);c.style.cursor='grab';c.addEventListener('keydown',e=>{let d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(d){e.preventDefault();pts[i]=[Math.max(10,Math.min(410,x+d[0])),Math.max(10,Math.min(320,y+d[1]))];renderJoin();$(`[data-point="${i}"]`,map).focus()}})});$('#join-result').textContent=`Точек: 6 · совпало: ${matched} · вне: ${6-matched}\nA: ${counts[0]} · B: ${counts[1]} · C: ${counts[2]} · неоднозначных: ${multiple}`;}
+map.addEventListener('pointerdown',e=>{if(e.target.dataset.point!==undefined){drag=+e.target.dataset.point;map.setPointerCapture(e.pointerId)}});map.addEventListener('pointermove',e=>{if(drag===null)return;let p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(map.getScreenCTM().inverse());pts[drag]=[Math.max(10,Math.min(410,Math.round(q.x))),Math.max(10,Math.min(320,Math.round(q.y)))];renderJoin()});map.addEventListener('pointerup',()=>drag=null);map.addEventListener('pointercancel',()=>drag=null);$('#predicate').onchange=renderJoin;$('#join-reset').onclick=()=>{pts=[[80,75],[135,120],[225,90],[285,125],[180,100],[380,225]];renderJoin()};renderJoin();
+// 3. NDVI numeric model with three bands and an optional cloud mask.
+function renderNdvi(){let r=+$('#red').value/100,n=+$('#nir').value/100,mask=$('#cloud').checked;$('#red-val').textContent=r.toFixed(2);$('#nir-val').textContent=n.toFixed(2);let v=r+n===0?NaN:(n-r)/(n+r);let raster=$('#raster');raster.replaceChildren();let rgb=v=>!Number.isFinite(v)?'#a5b2ae':v<0?'#b56553':v<.2?'#e7d59b':v<.5?'#a6c58e':'#247a51';for(let y=0;y<8;y++)for(let x=0;x<15;x++){let cloudy=(x>9&&y<3);let cell=x<5?v:x<10?.2:0;svgEl('rect',{x:x*20+5,y:y*20+5,width:19,height:19,fill:mask&&cloudy?'#a5b2ae':rgb(cell)},raster)}$('#ndvi-result').textContent=`NDVI выбранной полосы: ${Number.isFinite(v)?v.toFixed(3):'NoData (деление на ноль)'} · маска: ${mask?'включена':'выключена'}`;}
+['red','nir','cloud'].forEach(id=>$('#'+id).oninput=renderNdvi);renderNdvi();
+// 4. Layer toggles on a schematic publication map.
+function renderPublish(){let svg=$('#publish-map');svg.replaceChildren();let districts=$('#layer-districts').checked,points=$('#layer-points').checked;rects.forEach((r,i)=>{svgEl('rect',{x:r.x,y:r.y,width:r.w,height:r.h,fill:districts?['#6fae83','#6fae83','#dbe9d8'][i]:'#f0f5f0',stroke:'#819c8c'},svg);let t=svgEl('text',{x:r.x+12,y:r.y+25,fill:'#24483d','font-size':14},svg);t.textContent=districts?`${r.id} · ${i<2?'2':'0'} ед./км²`:r.id});if(points)[[80,75],[135,120],[225,90],[285,125],[180,100],[380,225]].forEach(([x,y])=>svgEl('circle',{cx:x,cy:y,r:7,fill:'#204a3c',stroke:'#fff','stroke-width':2},svg));$('#publish-result').textContent=`Слои: ${[districts?'плотность':'',points?'точки':''].filter(Boolean).join(' + ')||'нет'} · схема, не реальная карта`;}
+$('#layer-districts').onchange=renderPublish;$('#layer-points').onchange=renderPublish;renderPublish();progress();show();
+</script></body></html>
