@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "practice"
 HTML = ROOT / "index.html"
 
-SKIP_DIRS = {"__pycache__", ".pytest_cache", "data", "output"}
+SKIP_DIRS = {"__pycache__", ".pytest_cache", ".ruff_cache", ".git", ".venv", "build", "dist", "data", "output"}
 SKIP_NAMES = {".DS_Store"}
 
 
@@ -19,7 +19,7 @@ def practice_files():
         if not path.is_file():
             continue
         rel = path.relative_to(SOURCE)
-        if any(part in SKIP_DIRS for part in rel.parts):
+        if any(part in SKIP_DIRS or part.endswith(".egg-info") for part in rel.parts):
             continue
         if path.name in SKIP_NAMES or path.suffix == ".pyc":
             continue
